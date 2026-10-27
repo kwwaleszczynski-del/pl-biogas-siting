@@ -1,0 +1,39 @@
+key,value,low,high,unit,group,description,source
+vs_dairy,4.5,3.6,5.6,kg VS/head/day,manure,"Volatile solids excreted by a cow (the census counts all cows, mostly dairy)","IPCC 2006 Vol.4 Ch.10 Table 10A-4, Eastern Europe (4.5); Western Europe and Einarsson & Persson 2017 Table 2 use 5.1"
+vs_other_cattle,2.7,2.2,3.2,kg VS/head/day,manure,Volatile solids excreted by other cattle,"IPCC 2006 Table 10A-5, Eastern Europe (2.7); Western Europe 2.6"
+vs_sows,0.5,0.4,0.6,kg VS/head/day,manure,Volatile solids excreted by a breeding pig,"IPCC 2006 Table 10A-8, Eastern Europe (0.5); Einarsson & Persson 2017 Table 2 (0.5)"
+vs_other_pigs,0.3,0.24,0.36,kg VS/head/day,manure,Volatile solids excreted by a fattening pig or piglet,"IPCC 2006 Table 10A-7, Eastern Europe (0.3); Einarsson & Persson 2017 Table 2 (0.3)"
+vs_chickens,0.013,0.005,0.02,kg VS/head/day,manure,Volatile solids excreted by a chicken (laying hens and broilers together),"IPCC 2006 Table 10A-9: broilers 0.01, layers 0.02; PSR 2020 does not split chickens by type at gmina level, so the default sits between them; low bound Einarsson & Persson 2017 Table 2 (broilers 0.005)"
+vs_other_poultry,0.045,0.02,0.07,kg VS/head/day,manure,"Volatile solids excreted by turkeys, ducks and geese (poultry other than chickens)","IPCC 2006 Table 10A-9: turkeys 0.07, ducks 0.02; the census gives only their total, the default sits between them"
+housed_dairy,0.82,0.7,0.95,fraction,manure,Share of cow manure excreted in housing (not on pasture),"IPCC 2006 Table 10A-4, Eastern Europe: 18 % pasture"
+housed_other_cattle,0.8,0.65,0.95,fraction,manure,Share of other cattle manure excreted in housing,"IPCC 2006 Table 10A-5, Eastern Europe: 20 % pasture"
+housed_pigs,1.0,0.75,1.0,fraction,manure,Share of pig manure excreted in housing,"Assumption: commercial pig production is housed; low bound = IPCC 2006 Tables 10A-7/8 Eastern Europe default (24.7 % pasture)"
+housed_poultry,1.0,0.9,1.0,fraction,manure,Share of poultry manure excreted in housing,"Assumption: free-range flocks are a small share; low bound 10 %"
+solid_share_cattle,0.73,0.5,0.9,fraction,manure,Share of housed cattle manure handled as solid (bedded) manure,"IPCC 2006 Table 10A-4, Eastern Europe: 60 % solid storage of 82 % housed"
+solid_share_pigs,0.56,0.3,0.8,fraction,manure,Share of housed pig manure handled as solid (bedded) manure,"IPCC 2006 Table 10A-7, Eastern Europe: 42 % solid storage of 75 % not on pasture"
+bedding_vs_ratio,1.0,0.5,1.0,ratio,manure,Bedding straw VS per unit of excreted VS in solid systems (cattle and pigs),"Einarsson & Persson 2017 Table 2: solid manure incl. bedding = 2 x excreted VS"
+mobilisation_manure,0.6,0.4,0.8,fraction,manure,Share of housed manure that can realistically be delivered to a digester (farm size; logistics; willingness),"Assumption; Einarsson & Persson 2017 found about 3/4 of EU manure usable under their constraints, Polish herds are more fragmented (PSR 2020)"
+ch4_yield_cattle,200,150,240,m3 CH4/t VS,yield,Practical methane yield of cattle manure in a digester,"Einarsson & Persson 2017 Table 3 (200); high bound = IPCC 2006 Table 10A-4 ultimate yield B0 = 0.24 m3/kg VS"
+ch4_yield_pigs,200,150,300,m3 CH4/t VS,yield,Practical methane yield of pig manure,"Einarsson & Persson 2017 Table 3 (200); high bound = 2/3 of IPCC 2006 B0 = 0.45 m3/kg VS"
+ch4_yield_poultry,250,190,330,m3 CH4/t VS,yield,Practical methane yield of poultry manure,"Einarsson & Persson 2017 Table 3 (250); high bound = 0.85 x IPCC 2006 B0 = 0.39 m3/kg VS (layers)"
+ch4_yield_straw,200,150,250,m3 CH4/t VS,yield,Practical methane yield of cereal straw,"Einarsson & Persson 2017 Table 3 (200, 'rather conservative'); high bound with pretreatment"
+straw_rpr,0.9,0.7,1.1,t straw/t grain,straw,Residue-to-crop ratio of cereals (fresh weight),"Einarsson & Persson 2017 Table 1: wheat 0.9, rye 1.1, barley 0.7, oats 0.8"
+straw_removal,0.4,0.3,0.6,fraction,straw,Maximum sustainable removal of straw from the field,"Einarsson & Persson 2017 Table 4 (40 % base; 30-60 % in the literature they review)"
+straw_dm,0.85,0.85,0.85,fraction,straw,Dry matter of straw,Einarsson & Persson 2017 Table 3
+straw_vs_dm,0.9,0.9,0.9,fraction,straw,Volatile solids per dry matter of straw,Einarsson & Persson 2017 Table 3
+mobilisation_straw,0.5,0.25,0.75,fraction,straw,"Share of removable straw left after bedding that can go to digesters (pretreatment needed; heating, power and mushroom uses)","Assumption; Polish plants digested 1,274 t of straw in 2025 (KOWR), so this is a potential, not a current use"
+cereal_yield_factor,1.0,0.85,1.15,multiplier,straw,Scaling of the 2018-2022 average cereal yields (weather years),"Assumption; GUS voivodeship yields ranged by about +-15 % between 2018 and 2022"
+biogas_ch4,0.55,0.5,0.6,fraction,plants,Methane content of agricultural biogas,Assumption (typical 50-60 %)
+slurry_dm,0.07,0.06,0.08,fraction,plants,Dry matter of slurry reported to KOWR,"Einarsson & Persson 2017 Table 3: cattle 8 %, pig 6 %"
+slurry_vs_dm,0.8,0.8,0.8,fraction,plants,VS per DM of slurry,Einarsson & Persson 2017 Table 3
+solid_manure_dm,0.2,0.2,0.2,fraction,plants,Dry matter of solid manure,Einarsson & Persson 2017 Table 3
+solid_manure_vs_dm,0.85,0.85,0.85,fraction,plants,VS per DM of solid manure,Einarsson & Persson 2017 Table 3
+poultry_manure_dm,0.5,0.3,0.7,fraction,plants,Dry matter of poultry manure,"Einarsson & Persson 2017 Table 3: 30 % (liquid) to 70 % (solid)"
+poultry_manure_vs_dm,0.7,0.7,0.7,fraction,plants,VS per DM of poultry manure,Einarsson & Persson 2017 Table 3
+ch4_lhv_kwh,9.97,9.97,9.97,kWh/m3,energy,Lower heating value of methane (35.9 MJ/Nm3),Physical constant
+eta_el,0.4,0.36,0.42,fraction,energy,Electrical efficiency of the gas engine,"Derived from KOWR 2025: 1,081 GWh from 482.5 million m3 of biogas = 0.41 at 55 % methane"
+full_load_hours,8000,7000,8500,h/a,energy,Full-load hours of a new plant,"Assumption (design value); the 2025 fleet average was about 5,800 h (KOWR production / registered capacity)"
+radius_km,15,10,20,km,siting,Substrate collection radius around a site,"Einarsson & Persson 2017 Table 4 (15 km base)"
+dso_max_km,10,5,20,km,siting,Distance to a DSO node within which a medium-voltage connection is counted as workable,Assumption
+dso_min_mw,1.0,1.0,1.0,MW,siting,Available capacity of the node group that counts as a firm connection,Assumption (one reference plant)
+gas_max_km,5,2,10,km,siting,Distance to a mapped gas pipeline within which biomethane injection is counted as workable,Assumption

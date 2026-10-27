@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biogas siting in Poland</title>
+<meta name="description" content="Where in Poland is the untapped manure and straw potential for agricultural biogas and biomethane, and how much of it has workable grid access. Open data, gmina level.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
+      integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11,11,11,0.10);
+  --s100: #cde2fb; --s200: #9ec5f4; --s300: #6da7ec; --s400: #3987e5; --s500: #256abf; --s600: #184f95; --s700: #0d366b;
+  --none: #e1e0d9;
+  --plant: #eb6834; --pipe: #6250d6;
+  --good: #0ca30c; --warn: #fab219; --crit: #d03b3b; --nodata: #898781;
+  --link: #256abf;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,0.10);
+    --s100: #104281; --s200: #184f95; --s300: #256abf; --s400: #3987e5; --s500: #6da7ec; --s600: #9ec5f4; --s700: #cde2fb;
+    --none: #383835;
+    --plant: #d95926; --pipe: #9085e9; --link: #86b6ef;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,0.10);
+  --s100: #104281; --s200: #184f95; --s300: #256abf; --s400: #3987e5; --s500: #6da7ec; --s600: #9ec5f4; --s700: #cde2fb;
+  --none: #383835;
+  --plant: #d95926; --pipe: #9085e9; --link: #86b6ef;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1280px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; }
+h2 { font-size: 18px; margin: 32px 0 8px; }
+p.lede { color: var(--ink-2); max-width: 900px; margin: 0 0 18px; }
+a { color: var(--link); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 8px 0 20px; }
+.tile { background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 12px 14px; }
+.tile .k { color: var(--ink-2); font-size: 13px; }
+.tile .v { font-size: 26px; font-weight: 600; margin: 2px 0; }
+.tile .s { color: var(--muted); font-size: 12.5px; }
+.mapwrap { display: grid; grid-template-columns: 1fr 290px; gap: 12px; }
+#map { height: 640px; border-radius: 10px; border: 1px solid var(--ring); background: var(--surface); }
+.panel { background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 12px 14px; font-size: 14px; }
+.panel h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); margin: 4px 0 6px; }
+.panel label { display: flex; gap: 8px; align-items: center; padding: 3px 0; cursor: pointer; }
+.legend { margin: 8px 0 12px; }
+.legend .row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); padding: 1px 0; }
+.sw { width: 18px; height: 12px; border-radius: 3px; flex: none; border: 1px solid var(--ring); }
+.dot { width: 12px; height: 12px; border-radius: 50%; flex: none; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--ring); }
+.line { width: 18px; height: 0; border-top: 2px solid var(--pipe); flex: none; }
+.note { color: var(--muted); font-size: 12.5px; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 6px 0 10px; }
+select { font: inherit; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); }
+.tablewrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { padding: 6px 10px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; font-variant-numeric: tabular-nums; }
+th { color: var(--ink-2); font-weight: 600; cursor: pointer; position: sticky; top: 0; background: var(--surface); user-select: none; }
+th.l, td.l { text-align: left; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--grid); }
+.badge { display: inline-flex; align-items: center; gap: 5px; }
+.badge i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.leaflet-container { font: inherit; background: var(--surface); }
+.tiles-light { filter: grayscale(0.85) contrast(0.9) brightness(1.04); }
+.tiles-dark { filter: grayscale(1) invert(1) brightness(0.8) contrast(0.85); }
+.leaflet-popup-content { font-size: 13px; line-height: 1.45; margin: 10px 12px; }
+.leaflet-popup-content b { font-weight: 600; }
+footer { color: var(--muted); font-size: 12.5px; margin-top: 28px; }
+ul.lim { color: var(--ink-2); max-width: 980px; padding-left: 20px; }
+@media (max-width: 900px) {
+  .mapwrap { grid-template-columns: 1fr; }
+  #map { height: 520px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Untapped biogas substrate in Poland, and where it can connect</h1>
+  <p class="lede">Manure and cereal straw from the 2020 Agricultural Census, converted to methane with sourced
+    coefficients, summed over a <span id="radiusTxt"></span> km collection radius around every
+    <span id="spacingTxt"></span> km hexagon, minus what the registered agricultural biogas plants already
+    use, and set against the open grid data: DSO node groups with available connection capacity and the gas
+    pipelines mapped in OpenStreetMap. A portfolio analysis of open data, not investment advice.
+    <a href="https://github.com/kwwaleszczynski-del/pl-biogas-siting">Method, sources and code</a>.</p>
+
+  <div class="tiles" id="tiles"></div>
+
+  <div class="mapwrap">
+    <div id="map" role="region" aria-label="Map of biogas potential, plants and grid access"></div>
+    <div class="panel">
+      <h3>Map shows</h3>
+      <div id="layerChoice"></div>
+      <div class="legend" id="legend"></div>
+      <h3>Overlays</h3>
+      <label><input type="checkbox" id="ovPlants" checked> <span class="dot" style="background:var(--plant)"></span> Registered biogas plants (KOWR)</label>
+      <label><input type="checkbox" id="ovNodes"> <span class="dot" style="background:var(--good)"></span> DSO nodes (PGE, Energa)</label>
+      <label><input type="checkbox" id="ovPipes" checked> <span class="line"></span> Gas pipelines (OSM)</label>
+      <p class="note" id="nodeNote"></p>
+      <p class="note">Click a hexagon, plant or node for details. Open DSO data exist only for the PGE and Energa
+        areas; grey hexagons in the access layer are outside them, not without a grid.</p>
+    </div>
+  </div>
+
+  <h2>Best site in each gmina</h2>
+  <div class="controls">
+    <label>Voivodeship <select id="voivSel"><option value="">all</option></select></label>
+    <span class="note">The 100 first rows of the current sort (click a header to sort; # is the national rank by
+      score). Click a row to show the site on the map. Robustness = share of Monte Carlo draws of all coefficients in
+      which the gmina's own potential stays in the national top 50.</span>
+  </div>
+  <div class="tablewrap"><table id="rank"><thead></thead><tbody></tbody></table></div>
+
+  <h2>What this does not tell you</h2>
+  <ul class="lim">
+    <li>Census livestock is counted at the holding's seat (2020) and spread over the gmina's rural localities; herds that changed since 2020 or concentrate in one farm are smoothed out.</li>
+    <li>The DSO capacity is published per group of 110 kV nodes, shared by every applicant (PV, wind, storage) and placed here at the locality a station is named after. Since 30.04.2026 a biogas plant may also connect with a March-September curtailment schedule where firm capacity is lacking (art. 7(3ba)-(3bb) Energy Law, as described by Energa-Operator on 14.10.2026; to be verified).</li>
+    <li>OpenStreetMap maps the transmission pipelines and a fraction of the distribution grid; far from a mapped pipeline does not mean far from gas.</li>
+    <li>The plants were placed at the locality in their register entry. They mostly digest food-industry residues; the validation tests whether they sit near manure and straw, not whether those sites are profitable.</li>
+  </ul>
+
+  <footer id="foot"></footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"
+        integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
+<script src="data.js"></script>
+<script src="gminas.js"></script>
+<script>
+(function () {
+  const D = window.DATA, H = D.hex, M = D.meta;
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const fmt = (v, d = 1) => v == null ? "–" : Number(v).toLocaleString("en-GB", {minimumFractionDigits: d, maximumFractionDigits: d});
+  const G = i => D.gminas[i] || ["", "", "", ""];
+  document.getElementById("radiusTxt").textContent = M.radius_km;
+  document.getElementById("spacingTxt").textContent = D.spacing_km;
+
+  // ---- tiles
+  const tiles = [
+    ["Potential, manure + straw", fmt(M.total_mm3, 0) + " Mm³ CH₄/a", fmt(M.total_pj, 0) + " PJ/a, about " + fmt(M.total_mwe, 0) + " MWe at " + fmt(M.full_load_hours, 0) + " h"],
+    ["Manure already digested", fmt(M.plant_share_pct, 1) + " %", "of the manure potential: " + fmt(M.plant_manure_mm3, 0) + " Mm³ CH₄ in 2025 (KOWR) by " + M.n_plants + " installations with " + fmt(M.plant_mwe, 0) + " MWe"],
+    ["Fits published DSO capacity", fmt(M.connectable_mwe, 0) + " MWe", "of " + fmt(M.covered_mwe, 0) + " MWe potential within reach of PGE and Energa nodes (" + fmt(M.available_mw, 0) + " MW free for all generation)"],
+    ["Near a mapped gas pipeline", fmt(M.gas_share_pct, 0) + " %", "of the remaining methane within " + M.radius_km + " + " + M.gas_max_km + " km of an OSM pipeline (" + fmt(M.pipeline_km, 0) + " km mapped)"],
+  ];
+  document.getElementById("tiles").innerHTML = tiles.map(t => `<div class="tile"><div class="k">${t[0]}</div><div class="v">${t[1]}</div><div class="s">${t[2]}</div></div>`).join("");
+
+  // ---- map
+  const map = L.map("map", {preferCanvas: true, zoomSnap: 0.5, minZoom: 5.5, scrollWheelZoom: false,
+    maxBounds: [[47.5, 11.0], [56.5, 27.5]]}).setView([52.0, 19.3], 6.5);
+  // the wheel scrolls the page until the map is clicked
+  map.on("click", () => map.scrollWheelZoom.enable());
+  map.getContainer().addEventListener("mouseleave", () => map.scrollWheelZoom.disable());
+  const dark = window.matchMedia("(prefers-color-scheme: dark)").matches && document.documentElement.dataset.theme !== "light";
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 12, className: dark ? "tiles-dark" : "tiles-light",
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }).addTo(map);
+  // hexagons are drawn opaque, with an outline in their own colour, in a pane that is translucent as a whole:
+  // no seams between neighbours and one uniform transparency over the base map
+  map.createPane("hex").style.opacity = 0.78;
+  map.getPane("hex").style.zIndex = 390;
+  const hexRenderer = L.canvas({padding: 0.3, pane: "hex"});
+  const renderer = L.canvas({padding: 0.3});
+  const SEQ = ["--s100", "--s200", "--s300", "--s400", "--s500", "--s600", "--s700"].map(css);
+
+  function niceBreaks(values, n) {
+    const v = values.filter(x => x != null && x > 0).sort((a, b) => a - b);
+    const out = [];
+    for (let k = 1; k < n; k++) {
+      const q = v[Math.floor(k / n * (v.length - 1))];
+      const p = Math.pow(10, Math.floor(Math.log10(q)) - 1);
+      const r = Math.round(q / p) * p;
+      if (!out.length || r > out[out.length - 1]) out.push(+r.toPrecision(2));
+    }
+    return out;
+  }
+  const potBreaks = niceBreaks(H.gross, 7);
+  const GM = window.GMINAS || [];
+  const LAYERS = {
+    score: {label: "Score (substrate rank × access)", get: i => H.score[i], breaks: [25, 50, 70, 85, 95], unit: ""},
+    residual: {label: "Remaining methane within radius", get: i => H.residual[i], breaks: potBreaks, unit: " Mm³/a"},
+    gross: {label: "Methane within radius, before existing plants", get: i => H.gross[i], breaks: potBreaks, unit: " Mm³/a"},
+    power: {label: "Electricity grid access", get: i => H.power[i], status: true},
+  };
+  if (GM.length) LAYERS.gmina = {label: "Gmina's own potential per km² (census, no catchment)", get: i => GM[i].dens,
+    breaks: niceBreaks(GM.map(g => g.dens), 7), unit: " m³/km²", gmina: true};
+  const POWER = [[1, "--good", "node with ≥ 1 MW free within " + M.dso_max_km + " km"], [0.5, "--warn", "node within " + M.dso_max_km + " km, group has < 1 MW free"],
+                 [0, "--crit", "no node within " + M.dso_max_km + " km"], [null, "--nodata", "no open DSO data (Enea, Tauron, Stoen areas)"]];
+  let current = "score";
+  const choice = document.getElementById("layerChoice");
+  choice.innerHTML = Object.entries(LAYERS).map(([k, l]) => `<label><input type="radio" name="lyr" value="${k}" ${k === current ? "checked" : ""}> ${l.label}</label>`).join("");
+  function colorOf(layer, v) {
+    if (layer.status) { const s = POWER.find(p => p[0] === v); return css(s ? s[1] : "--nodata"); }
+    if (v == null || v <= 0) return css("--none");
+    let k = 0; while (k < layer.breaks.length && v >= layer.breaks[k]) k++;
+    return SEQ[Math.min(k, SEQ.length - 1)];
+  }
+  function legend() {
+    const l = LAYERS[current]; let html = "";
+    if (l.status) html = POWER.map(p => `<div class="row"><span class="sw" style="background:${css(p[1])}"></span>${p[2]}</div>`).join("");
+    else {
+      const b = l.breaks;
+      html = `<div class="row"><span class="sw" style="background:${css("--none")}"></span>${current === "score" ? "0 (no workable access)" : "0"}</div>`;
+      for (let k = 0; k <= b.length; k++) {
+        const lo = k === 0 ? (current === "score" ? 1 : 0) : b[k - 1], hi = b[k];
+        const nf = x => Number(x).toLocaleString("en-GB");
+        html += `<div class="row"><span class="sw" style="background:${SEQ[Math.min(k, SEQ.length - 1)]}"></span>${hi == null ? "≥ " + nf(lo) : nf(lo) + " – " + nf(hi)}${l.unit}</div>`;
+      }
+      if (current === "gmina") html += `<div class="row note">methane per km² of gmina area and year; gmina boundaries: PRG (GUGiK), simplified</div>`;
+      else if (current !== "score") html += `<div class="row note">1 MWe needs about ${fmt(M.mm3_per_mwe, 1)} Mm³ CH₄/a</div>`;
+    }
+    document.getElementById("legend").innerHTML = html;
+  }
+  const hexes = [];
+  const n = H.score.length;
+  for (let i = 0; i < n; i++) {
+    const c = H.poly.slice(i * 12, i * 12 + 12);
+    const pts = [[c[0], c[1]], [c[2], c[3]], [c[4], c[5]], [c[6], c[7]], [c[8], c[9]], [c[10], c[11]]];
+    const poly = L.polygon(pts, {renderer: hexRenderer, pane: "hex", weight: 0.8, opacity: 1, fillOpacity: 1, fillColor: css("--none")});
+    poly.on("click", e => {
+      const g = G(H.g[i]);
+      const pw = POWER.find(p => p[0] === H.power[i]);
+      L.popup().setLatLng(e.latlng).setContent(
+        `<b>${g[1]}</b> (${g[2]}, ${g[3]})<br>Score ${H.score[i]}<br>` +
+        `Remaining CH₄ within ${M.radius_km} km: <b>${fmt(H.residual[i], 2)}</b> Mm³/a (≈ ${fmt(H.mwe[i], 1)} MWe)<br>` +
+        `before plants ${fmt(H.gross[i], 2)}: cattle ${fmt(H.cattle[i], 2)}, pigs ${fmt(H.pigs[i], 2)}, poultry ${fmt(H.poultry[i], 2)}, straw ${fmt(H.straw[i], 2)}<br>` +
+        `Electricity: ${pw ? pw[2] : "–"}; nearest node ${fmt(H.dnode[i], 1)} km` + (H.grp[i] ? ` (group ${H.grp[i]}, ${H.grpmw[i]} MW free)` : "") + `<br>` +
+        `Nearest mapped gas pipeline: ${fmt(H.dgas[i], 1)} km`).openOn(map);
+    });
+    hexes.push(poly);
+  }
+  const hexLayer = L.layerGroup(hexes).addTo(map);
+
+  // gminas: simplified PRG boundaries, delta-encoded lat/lon x 1e4
+  map.createPane("gmina").style.opacity = 0.8;
+  map.getPane("gmina").style.zIndex = 390;
+  const gmRenderer = L.canvas({padding: 0.3, pane: "gmina"});
+  const dec = r => { const out = []; let a = 0, b = 0; for (let k = 0; k < r.length; k += 2) { a += r[k]; b += r[k + 1]; out.push([a / 1e4, b / 1e4]); } return out; };
+  const gmPolys = GM.map((g, i) => {
+    const poly = L.polygon(g.geo.map(p => p.map(dec)), {renderer: gmRenderer, pane: "gmina", weight: 0.6, color: css("--surface"), fillOpacity: 1});
+    poly.on("click", e => {
+      const n = G(g.g), c = g.c || [];
+      L.popup().setLatLng(e.latlng).setContent(
+        `<b>${n[1]}</b> (${n[2]}, ${n[3]})<br>${fmt(g.area, 0)} km²<br>` +
+        (g.own == null ? "no 2020 census data (gmina created in 2025)" :
+        `Own potential <b>${fmt(g.own, 2)}</b> Mm³ CH₄/a, ${fmt(g.dens, 0)} m³/km²<br>cattle ${fmt(c[0], 2)}, pigs ${fmt(c[1], 2)}, poultry ${fmt(c[2], 2)}, straw ${fmt(c[3], 2)}<br>` +
+        `in the national top 50 in ${fmt(100 * (g.ptop || 0), 0)} % of Monte Carlo draws`)).openOn(map);
+    });
+    return poly;
+  });
+  const gmLayer = L.layerGroup(gmPolys);
+  function restyle() {
+    const l = LAYERS[current];
+    if (l.gmina) {
+      map.removeLayer(hexLayer); gmLayer.addTo(map);
+      GM.forEach((g, i) => gmPolys[i].setStyle({fillColor: colorOf(l, l.get(i))}));
+    } else {
+      map.removeLayer(gmLayer); hexLayer.addTo(map);
+      for (let i = 0; i < n; i++) { const c = colorOf(l, l.get(i)); hexes[i].setStyle({fillColor: c, color: c}); }
+    }
+    legend();
+  }
+  choice.addEventListener("change", e => { current = e.target.value; restyle(); });
+  restyle();
+
+  // overlays
+  const pipes = L.layerGroup(D.pipes.map(a => {
+    const ll = []; for (let k = 0; k < a.length; k += 2) ll.push([a[k], a[k + 1]]);
+    return L.polyline(ll, {renderer, color: css("--pipe"), weight: 2, opacity: 0.9, interactive: false});
+  }));
+  const nodes = L.layerGroup(D.nodes.map(s => L.circleMarker([s.lat, s.lon], {renderer, radius: 4.5, weight: 1.5, color: css("--surface"),
+      fillColor: s.mw >= 1 ? css("--good") : css("--warn"), fillOpacity: 1})
+    .bindPopup(`<b>${s.st}</b> (${s.dso})<br>group ${s.grp}: ${s.mw == null ? "–" : s.mw + " MW"} free for generation in ${M.dso_year}<br><span class="note">placed at the locality it is named after</span>`)));
+  const plants = L.layerGroup(D.plants.map(p => L.circleMarker([p.lat, p.lon], {renderer, radius: p.mwe ? 3.5 + 2.2 * Math.sqrt(p.mwe) : 4, weight: 2,
+      color: css("--surface"), fillColor: css("--plant"), fillOpacity: 1})
+    .bindPopup(`<b>Agricultural biogas installation</b><br>${p.loc} (${G(p.g)[1]})<br>${p.mwe == null ? "no electricity" : fmt(p.mwe, 3) + " MWe"}` +
+      `${p.biogas == null ? "" : ", " + fmt(p.biogas, 2) + " Mm³ biogas/a registered"}${p.biomethane ? ", biomethane" : ""}<br>registered ${p.year}`)));
+  const ov = [["ovPlants", plants], ["ovNodes", nodes], ["ovPipes", pipes]];
+  ov.forEach(([id, lay]) => { const cb = document.getElementById(id); if (cb.checked) lay.addTo(map);
+    cb.addEventListener("change", () => cb.checked ? lay.addTo(map) : map.removeLayer(lay)); });
+  document.getElementById("nodeNote").textContent = `Green: group with ≥ 1 MW free; amber: less. ${M.n_nodes} of ${M.n_nodes_total} stations geocoded.`;
+
+  // ---- ranking table
+  const voivs = [...new Set(D.ranking.map(r => G(r.g)[3]))].sort();
+  const sel = document.getElementById("voivSel");
+  voivs.forEach(v => sel.insertAdjacentHTML("beforeend", `<option>${v}</option>`));
+  const COLS = [
+    ["#", r => r.rank, "r"], ["Gmina", r => G(r.g)[1], "l"], ["Powiat", r => G(r.g)[2], "l"], ["Voivodeship", r => G(r.g)[3], "l"],
+    ["Score", r => r.score, "r", 1], ["Remaining CH₄ within radius, Mm³/a", r => r.residual, "r", 2], ["≈ MWe", r => r.mwe, "r", 1],
+    ["Electricity", r => r.power, "p"], ["Node, km", r => r.dnode, "r", 1], ["Group free, MW", r => r.power == null ? null : r.grpmw, "r", 0],
+    ["Gas pipeline, km", r => r.dgas, "r", 1], ["Gmina's own CH₄, Mm³/a", r => r.own, "r", 2], ["Robustness", r => r.ptop, "r", 2],
+  ];
+  let sortCol = 0, asc = true;
+  const thead = document.querySelector("#rank thead"), tbody = document.querySelector("#rank tbody");
+  thead.innerHTML = "<tr>" + COLS.map((c, k) => `<th class="${c[2] === "l" ? "l" : ""}" data-k="${k}">${c[0]}</th>`).join("") + "</tr>";
+  thead.addEventListener("click", e => { const k = +e.target.dataset.k; if (isNaN(k)) return; asc = sortCol === k ? !asc : k <= 3; sortCol = k; table(); });
+  sel.addEventListener("change", table);
+  function cell(c, r) {
+    const v = c[1](r);
+    if (c[2] === "p") { const p = POWER.find(q => q[0] === v); return `<span class="badge"><i style="background:${css(p ? p[1] : "--nodata")}"></i>${v === 1 ? "firm" : v === 0.5 ? "flexible" : v === 0 ? "none" : "no data"}</span>`; }
+    return c[3] != null ? fmt(v, c[3]) : (v ?? "–");
+  }
+  function table() {
+    const f = sel.value;
+    const rows = D.ranking.filter(r => !f || G(r.g)[3] === f);
+    const c = COLS[sortCol];
+    rows.sort((a, b) => { const x = c[1](a), y = c[1](b); const s = (x ?? -1) > (y ?? -1) ? 1 : (x ?? -1) < (y ?? -1) ? -1 : 0; return asc ? s : -s; });
+    tbody.innerHTML = rows.slice(0, 100).map(r => `<tr data-lat="${r.lat}" data-lon="${r.lon}">` + COLS.map(cc => `<td class="${cc[2] === "l" ? "l" : ""}">${cell(cc, r)}</td>`).join("") + "</tr>").join("");
+  }
+  tbody.addEventListener("click", e => { const tr = e.target.closest("tr"); if (!tr) return;
+    map.flyTo([+tr.dataset.lat, +tr.dataset.lon], 9); document.getElementById("map").scrollIntoView({behavior: "smooth", block: "center"}); });
+  table();
+
+  document.getElementById("foot").innerHTML = "Sources: " + M.attribution.map(a => `<a href="${a[2]}">${a[0]}</a> (${a[1]})`).join("; ") +
+    `. Built ${M.built}. Statements on Polish law are summaries for orientation and need verification.`;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+{
+ "totals_m3": {
+  "ch4_cattle": 1312983670.4326801,
+  "ch4_pigs": 236319364.2888,
+  "ch4_poultry": 213212340.1605,
+  "ch4_manure": 1762515374.88198,
+  "ch4_straw": 473497193.30458283,
+  "ch4_total": 2236012568.1865625
+ },
+ "residual_m3": 2212852744.6196933,
+ "residual_upper_bound_m3": 1928340994.640419,
+ "plant_manure_ch4_m3": 24406516.584500007,
+ "plant_manure_use": {
+  "year": 2025,
+  "tonnes": {
+   "slurry": 1276600.37,
+   "solid_manure": 141108.717,
+   "poultry_manure": 60695.955
+  },
+  "total_tonnes": 7696135.1288,
+  "ch4_m3": {
+   "slurry": 14297924.144000005,
+   "solid_manure": 4797696.3780000005,
+   "poultry_manure": 5310896.0625
+  },
+  "ch4_m3_total": 24406516.584500007
+ },
+ "plant_shortfall_m3": 1246693.0176303403,
+ "grid": {
+  "potential_mwe_covered": 815.9151293456175,
+  "potential_mwe_outside": 287.1919638472997,
+  "connectable_mwe": 472.6352749175301,
+  "available_mw_total": 2905.0
+ },
+ "gas_share_osm": 0.6134226127162865,
+ "gas_share_gminas_with_network": 0.7104610282901652,
+ "radius_sensitivity": {
+  "10": {
+   "top100_overlap": 0.87,
+   "residual_ch4_median_site": 1709622.4669356924
+  },
+  "20": {
+   "top100_overlap": 0.87,
+   "residual_ch4_median_site": 6952032.08044859
+  }
+ },
+ "connectable_by_distance": {
+  "5": 454.0538627539898,
+  "20": 503.0152521706755
+ },
+ "mc": {
+  "n": 400,
+  "top": 50,
+  "spearman_median": 0.9943922017698885,
+  "spearman_p05": 0.9768852124177821,
+  "totals_p05": {
+   "ch4_cattle": 682981871.5545958,
+   "ch4_pigs": 117264794.77064103,
+   "ch4_poultry": 103797195.77257968,
+   "ch4_manure": 986287853.7525475,
+   "ch4_straw": 262146689.74482474,
+   "ch4_total": 1477230618.103801
+  },
+  "totals_p50": {
+   "ch4_cattle": 1092038144.5091505,
+   "ch4_pigs": 204979299.5855751,
+   "ch4_poultry": 197829203.80328977,
+   "ch4_manure": 1513705997.4952214,
+   "ch4_straw": 603353027.8744752,
+   "ch4_total": 2154567495.7408233
+  },
+  "totals_p95": {
+   "ch4_cattle": 1718825766.0087032,
+   "ch4_pigs": 335357459.5949338,
+   "ch4_poultry": 340870221.55465364,
+   "ch4_manure": 2213477978.803024,
+   "ch4_straw": 1359419748.7745874,
+   "ch4_total": 3076191567.289232
+  },
+  "base_top_kept_median": 0.82
+ },
+ "validation": {
+  "n_positive": 178,
+  "n_sites": 14853,
+  "plants_outside_land": 0,
+  "coef": {
+   "intercept": -4.530752923842731,
+   "gross_ch4_cattle": 0.02673362174428784,
+   "gross_ch4_pigs": 0.3144399889884634,
+   "gross_ch4_poultry": 0.14454763787987743,
+   "gross_ch4_straw": 0.13830780997857212
+  }
+ },
+ "register": {
+  "as_of": "20.10.2026",
+  "producers": 179,
+  "installations": 217
+ },
+ "register_geocode": {
+  "locality": 176,
+  "post_town": 41
+ },
+ "stations_geocode": {
+  "Energa": {
+   "nearest_to_group": 82,
+   "unique": 271,
+   "unmatched": 48
+  },
+  "PGE": {
+   "nearest_to_group": 88,
+   "unique": 376,
+   "unmatched": 40
+  }
+ },
+ "dso_groups": {
+  "Energa": {
+   "groups": 48,
+   "free_mw_2026": 1145.0,
+   "as_of": "31.08.2026"
+  },
+  "PGE": {
+   "groups": 47,
+   "free_mw_2026": 1785.0,
+   "as_of": "30.09.2026"
+  }
+ },
+ "osm_timestamp": "2026-10-27T10:38:03Z",
+ "pipeline_km": 6095.706019415616,
+ "params": {
+  "vs_dairy": 4.5,
+  "vs_other_cattle": 2.7,
+  "vs_sows": 0.5,
+  "vs_other_pigs": 0.3,
+  "vs_chickens": 0.013,
+  "vs_other_poultry": 0.045,
+  "housed_dairy": 0.82,
+  "housed_other_cattle": 0.8,
+  "housed_pigs": 1.0,
+  "housed_poultry": 1.0,
+  "solid_share_cattle": 0.73,
+  "solid_share_pigs": 0.56,
+  "bedding_vs_ratio": 1.0,
+  "mobilisation_manure": 0.6,
+  "ch4_yield_cattle": 200.0,
+  "ch4_yield_pigs": 200.0,
+  "ch4_yield_poultry": 250.0,
+  "ch4_yield_straw": 200.0,
+  "straw_rpr": 0.9,
+  "straw_removal": 0.4,
+  "straw_dm": 0.85,
+  "straw_vs_dm": 0.9,
+  "mobilisation_straw": 0.5,
+  "cereal_yield_factor": 1.0,
+  "biogas_ch4": 0.55,
+  "slurry_dm": 0.07,
+  "slurry_vs_dm": 0.8,
+  "solid_manure_dm": 0.2,
+  "solid_manure_vs_dm": 0.85,
+  "poultry_manure_dm": 0.5,
+  "poultry_manure_vs_dm": 0.7,
+  "ch4_lhv_kwh": 9.97,
+  "eta_el": 0.4,
+  "full_load_hours": 8000.0,
+  "radius_km": 15.0,
+  "dso_max_km": 10.0,
+  "dso_min_mw": 1.0,
+  "gas_max_km": 5.0
+ },
+ "n_gminas": 2477,
+ "n_sites": 14853
+}

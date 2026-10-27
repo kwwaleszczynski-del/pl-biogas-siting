@@ -1,0 +1,906 @@
+dso,group_id,group_name,station,foreign_owned,matched,geocode,teryt,lat,lon,available_mw
+PGE,1,Hańcza,Sejny,False,Sejny,unique,2009011,54.1073,23.3481,25.0
+PGE,1,Hańcza,Hańcza,False,Hańcza,unique,2012042,54.2574,22.7837,25.0
+PGE,1,Hańcza,Suwałki Strefa,False,Suwałki,unique,2063011,54.1014,22.9283,25.0
+PGE,1,Hańcza,Reja,False,,unmatched,,,,25.0
+PGE,1,Hańcza,Suwałki,False,Suwałki,unique,2063011,54.1014,22.9283,25.0
+PGE,1,Hańcza,Augustów,False,Augustów,unique,2001011,53.8442,22.9802,25.0
+PGE,1,Hańcza,Filipów,False,Filipów,nearest_to_group,2012022,54.1804,22.6207,25.0
+PGE,1,Hańcza,Piecki,False,Piecki,nearest_to_group,2012022,54.1699,22.7745,25.0
+PGE,1,Hańcza,Potasznia,False,Potasznia,nearest_to_group,2012072,54.1489,22.8612,25.0
+PGE,2,Giżycko,Mikołajki,False,Mikołajki,unique,2810023,53.8008,21.576,15.0
+PGE,2,Giżycko,Szeligi,False,Szeligi,nearest_to_group,2805022,53.8218,22.4213,15.0
+PGE,2,Giżycko,Ełk,False,Ełk,unique,2805011,53.8229,22.3527,15.0
+PGE,2,Giżycko,Lipińskie Małe,True,Lipińskie Małe,unique,2805042,53.7391,22.4089,15.0
+PGE,2,Giżycko,Ełk 2 Polna,False,Ełk,unique,2805011,53.8229,22.3527,15.0
+PGE,2,Giżycko,Olecko,False,Olecko,unique,2813043,54.0379,22.5027,15.0
+PGE,2,Giżycko,Gołdap,False,Gołdap,unique,2818033,54.3085,22.3036,15.0
+PGE,2,Giżycko,Wronki,False,Wronki,unique,2813052,54.0247,22.2393,15.0
+PGE,2,Giżycko,Banie Mazurskie,False,Banie Mazurskie,unique,2818012,54.2448,22.0425,15.0
+PGE,2,Giżycko,Węgorzewo,False,Węgorzewo,unique,2819033,54.2142,21.7409,15.0
+PGE,2,Giżycko,Giżycko,False,Giżycko,unique,2806011,54.0399,21.7715,15.0
+PGE,2,Giżycko,Siedliska,True,Siedliska,nearest_to_group,2806102,53.997,21.9208,15.0
+PGE,2,Giżycko,Wydminy,False,Wydminy,unique,2806102,53.9818,22.0322,15.0
+PGE,3,Pisz,Nida,False,Nida,nearest_to_group,2816043,53.6406,21.5373,5.0
+PGE,3,Pisz,Pisz,False,Pisz,unique,2816033,53.6293,21.808,5.0
+PGE,3,Pisz,Kolno,False,Kolno,unique,2006011,53.4091,21.9336,5.0
+PGE,3,Pisz,Biała Piska,False,Biała Piska,unique,2816013,53.6107,22.0613,5.0
+PGE,3,Pisz,Łyse,False,Łyse,nearest_to_group,1415072,53.3642,21.5649,5.0
+PGE,3,Pisz,Myszyniec,False,Myszyniec,unique,1415083,53.3804,21.3496,5.0
+PGE,3,Pisz,Dylewo,False,Dylewo,nearest_to_group,1415052,53.1898,21.4528,5.0
+PGE,3,Pisz,Łomża 2,False,Łomża,unique,2062011,53.1733,22.0686,5.0
+PGE,3,Pisz,Łomża,False,Łomża,unique,2062011,53.1733,22.0686,5.0
+PGE,3,Pisz,Jantar,False,,unmatched,,,,5.0
+PGE,3,Pisz,Jeżewo,False,Jeżewo,nearest_to_group,2808032,54.1084,21.2909,5.0
+PGE,3,Pisz,Wizna,False,Wizna,unique,2007082,53.1944,22.3821,5.0
+PGE,4,Grajewo,Grajewo 1,False,Grajewo,unique,2004011,53.647,22.4549,10.0
+PGE,4,Grajewo,Grajewo 2,False,Grajewo,unique,2004011,53.647,22.4549,10.0
+PGE,4,Grajewo,Ciemnoszyje,True,Ciemnoszyje,unique,2004022,53.5334,22.554,10.0
+PGE,4,Grajewo,Osowiec,False,Osowiec,nearest_to_group,2008013,53.5052,22.6498,10.0
+PGE,4,Grajewo,Mońki,False,Mońki,unique,2008063,53.4049,22.7971,10.0
+PGE,4,Grajewo,Knyszyn,False,Knyszyn,unique,2008043,53.3127,22.9197,10.0
+PGE,5,Sokółka,Dąbrowa Białostocka,False,Dąbrowa Białostocka,unique,2011013,53.6536,23.348,20.0
+PGE,5,Sokółka,Suchowola,False,Suchowola,unique,2011093,53.5776,23.1058,20.0
+PGE,5,Sokółka,Sokółka,False,Sokółka,unique,2011083,53.4063,23.5035,20.0
+PGE,5,Sokółka,Polanka,False,Polanka,unmatched,,,,20.0
+PGE,6,Białystok,Wasilków,False,Wasilków,unique,2002133,53.1989,23.2063,15.0
+PGE,6,Białystok,Białystok EC2,False,Białystok,unique,2061011,53.1323,23.1687,15.0
+PGE,6,Białystok,Białystok,False,Białystok,unique,2061011,53.1323,23.1687,15.0
+PGE,6,Białystok,Racibory,True,Racibory,nearest_to_group,2004032,53.3867,22.4334,15.0
+PGE,6,Białystok,Łapy,False,Łapy,unique,2002063,52.9912,22.8794,15.0
+PGE,6,Białystok,Baciuty,True,Baciuty,unique,2002112,53.0541,22.9865,15.0
+PGE,6,Białystok,Białystok RPZ6,False,Białystok,unique,2061011,53.1323,23.1687,15.0
+PGE,6,Białystok,Fasty,False,Fasty,nearest_to_group,2061011,53.1627,23.0895,15.0
+PGE,6,Białystok,Białystok RPZ8,False,Białystok,unique,2061011,53.1323,23.1687,15.0
+PGE,6,Białystok,Białystok RPZ5,False,Białystok,unique,2061011,53.1323,23.1687,15.0
+PGE,6,Białystok,Białystok RPZ11,False,Białystok,unique,2061011,53.1323,23.1687,15.0
+PGE,6,Białystok,Białystok RPZ4,False,Białystok,unique,2061011,53.1323,23.1687,15.0
+PGE,6,Białystok,Białystok RPZ9,False,Białystok,unique,2061011,53.1323,23.1687,15.0
+PGE,6,Białystok,Białystok RPZ3,False,Białystok,unique,2061011,53.1323,23.1687,15.0
+PGE,7,Ostrołęka,Chorzele,False,Chorzele,unique,1422023,53.2602,20.897,0.0
+PGE,7,Ostrołęka,Przasnysz,False,Przasnysz,unique,1422011,53.0187,20.8848,0.0
+PGE,7,Ostrołęka,Krasnosielc,False,Krasnosielc,unique,1411042,53.0337,21.1574,0.0
+PGE,7,Ostrołęka,Wojciechowice,False,Wojciechowice,nearest_to_group,1461011,53.0997,21.6131,0.0
+PGE,7,Ostrołęka,Goworki Ostrołęckie,False,Goworki,unique,1415102,53.0816,21.6217,0.0
+PGE,7,Ostrołęka,Pomian,False,Pomian,nearest_to_group,1461011,53.0675,21.5725,0.0
+PGE,7,Ostrołęka,Różan,False,Różan,unique,1411073,52.8906,21.3965,0.0
+PGE,7,Ostrołęka,Maków,False,Maków,nearest_to_group,1411011,52.865,21.1007,0.0
+PGE,7,Ostrołęka,Żabin,False,Żabin,nearest_to_group,1415042,52.94,21.5894,0.0
+PGE,8,Małkinia,Ostrów Mazowiecka,False,Ostrów Mazowiecka,unique,1416011,52.8025,21.895,35.0
+PGE,8,Małkinia,Małkinia,False,Małkinia,unique,1416053,52.6934,22.0269,35.0
+PGE,8,Małkinia,Kietlanka,False,Kietlanka,nearest_to_group,1416112,52.7453,22.1753,35.0
+PGE,8,Małkinia,Czyżew,False,Czyżew,unique,2013033,52.7987,22.3166,35.0
+PGE,8,Małkinia,Kity,True,,unmatched,,,,35.0
+PGE,8,Małkinia,Wysokie Mazowieckie,False,Wysokie Mazowieckie,unique,2013011,52.9165,22.5171,35.0
+PGE,8,Małkinia,Zambrów,False,Zambrów,unique,2014011,52.9838,22.2448,35.0
+PGE,8,Małkinia,Ciechanowiec,False,Ciechanowiec,unique,2013023,52.6791,22.5001,35.0
+PGE,8,Małkinia,Sokołów Podlaski,False,Sokołów Podlaski,unique,1429011,52.408,22.2511,35.0
+PGE,8,Małkinia,Zawady,True,Zawady,nearest_to_group,1429032,52.6002,22.2218,35.0
+PGE,8,Małkinia,Węgrów,False,Węgrów,unique,1433011,52.3989,22.0173,35.0
+PGE,9,Adamowo,Michałowo,False,Michałowo,unique,2002073,53.0355,23.6083,40.0
+PGE,9,Adamowo,Lewkowo,False,,unmatched,,,,40.0
+PGE,9,Adamowo,Hajnówka,False,Hajnówka,unique,2005011,52.7431,23.5831,40.0
+PGE,9,Adamowo,Orla,False,Orla,unique,2003062,52.7058,23.3323,40.0
+PGE,9,Adamowo,Bielsk Podlaski,False,Bielsk Podlaski,unique,2003011,52.7686,23.1916,40.0
+PGE,9,Adamowo,Milejczyce,False,Milejczyce,unique,2010062,52.5196,23.1321,40.0
+PGE,9,Adamowo,Augustynka,False,Augustynka,unique,2010072,52.447,23.1256,40.0
+PGE,9,Adamowo,Adamowo,False,Adamowo,nearest_to_group,2010052,52.3594,23.1276,40.0
+PGE,9,Adamowo,Siemiatycze,False,Siemiatycze,unique,2010011,52.4283,22.8711,40.0
+PGE,10,Wyszków,Przetycz,False,,unmatched,,,,5.0
+PGE,10,Wyszków,Wyszków 2,False,Wyszków,unique,1435053,52.5959,21.4518,5.0
+PGE,10,Wyszków,Wyszków,False,Wyszków,unique,1435053,52.5959,21.4518,5.0
+PGE,10,Wyszków,Baczki,False,Baczki,nearest_to_group,1433053,52.5357,21.774,5.0
+PGE,10,Wyszków,Tłuszcz,False,Tłuszcz,unique,1434113,52.4299,21.4352,5.0
+PGE,10,Wyszków,Wołomin Słoneczna,False,Wołomin,unique,1434123,52.3495,21.2498,5.0
+PGE,10,Wyszków,Wołomin,False,Wołomin,unique,1434123,52.3495,21.2498,5.0
+PGE,10,Wyszków,Pustelnik,False,Pustelnik,nearest_to_group,1434021,52.3405,21.1194,5.0
+PGE,10,Wyszków,Ząbki,False,Ząbki,unique,1434031,52.2893,21.118,5.0
+PGE,10,Wyszków,Radzymin,False,Radzymin,unique,1434093,52.4183,21.1812,5.0
+PGE,10,Wyszków,Małopole,False,Małopole,unique,1434052,52.4727,21.2838,5.0
+PGE,11,Legionowo,Serock,False,Serock,unique,1408043,52.5129,21.0695,5.0
+PGE,11,Legionowo,Dębe,False,Dębe,nearest_to_group,1408043,52.494,20.9181,5.0
+PGE,11,Legionowo,Orzechowo,False,Orzechowo,nearest_to_group,1406062,51.7497,20.9905,5.0
+PGE,11,Legionowo,Pomiechówek,False,Pomiechówek,unique,1414052,52.472,20.7336,5.0
+PGE,11,Legionowo,Nowy Dwór Mazowiecki,False,Nowy Dwór Mazowiecki,unique,1414011,52.4303,20.7162,5.0
+PGE,11,Legionowo,Czosnów,False,Czosnów,unique,1414022,52.3911,20.7303,5.0
+PGE,11,Legionowo,Łomianki,False,Łomianki,unique,1432053,52.3336,20.8869,5.0
+PGE,11,Legionowo,Wieliszew,False,Wieliszew,unique,1408052,52.452,20.9638,5.0
+PGE,11,Legionowo,Wodociąg,False,,unmatched,,,,5.0
+PGE,11,Legionowo,Legionowo,False,Legionowo,unique,1408011,52.4068,20.9319,5.0
+PGE,11,Legionowo,Legionowo 2,False,Legionowo,unique,1408011,52.4068,20.9319,5.0
+PGE,11,Legionowo,Legionowo Cegielnia,False,Legionowo,unique,1408011,52.4068,20.9319,5.0
+PGE,11,Legionowo,Kobiałka,False,Kobiałka,unique,1465011,52.3589,21.0392,5.0
+PGE,12,Sochaczew,Teresin,False,Teresin,nearest_to_group,1428082,52.1989,20.4168,0.0
+PGE,12,Sochaczew,CPK,False,,unmatched,,,,0.0
+PGE,12,Sochaczew,Bielnik,False,,unmatched,,,,0.0
+PGE,12,Sochaczew,Żyrardów,False,Żyrardów,unique,1438011,52.0562,20.4469,0.0
+PGE,12,Sochaczew,Mszczonów,False,Mszczonów,unique,1438023,51.9744,20.5126,0.0
+PGE,12,Sochaczew,Wymysłów,False,Wymysłów,nearest_to_group,1428072,52.2249,20.3635,0.0
+PGE,12,Sochaczew,Huta Zawadzka,False,Huta,nearest_to_group,1465011,52.2965,20.9229,0.0
+PGE,12,Sochaczew,Kaleń,False,Kaleń,nearest_to_group,1405062,52.0092,20.6933,0.0
+PGE,12,Sochaczew,Grodzisk Mazowiecki,False,Grodzisk Mazowiecki,unique,1405043,52.1036,20.626,0.0
+PGE,12,Sochaczew,Brwinów,False,Brwinów,unique,1421033,52.1426,20.7168,0.0
+PGE,12,Sochaczew,Pruszków 2,False,Pruszków,unique,1421021,52.1624,20.8035,0.0
+PGE,12,Sochaczew,Michałowice,False,Michałowice,nearest_to_group,1421042,52.1696,20.8852,0.0
+PGE,12,Sochaczew,Nadarzyn,False,Nadarzyn,nearest_to_group,1421052,52.0936,20.806,0.0
+PGE,12,Sochaczew,Gąsin,False,Gąsin,unique,1421021,52.171,20.7882,0.0
+PGE,12,Sochaczew,Pruszków,False,Pruszków,unique,1421021,52.1624,20.8035,0.0
+PGE,12,Sochaczew,Piastów,False,Piastów,unique,1421011,52.1846,20.8401,0.0
+PGE,12,Sochaczew,Ożarów,False,Ożarów,nearest_to_group,1432063,52.2104,20.794,0.0
+PGE,12,Sochaczew,Serwerownia Kaputy,False,,unmatched,,,,0.0
+PGE,12,Sochaczew,Babice,False,Babice,nearest_to_group,1403122,51.6971,21.8564,0.0
+PGE,12,Sochaczew,Serwerownia Leszno,False,,unmatched,,,,0.0
+PGE,12,Sochaczew,Piorunów,False,Piorunów,nearest_to_group,1432013,52.2007,20.5632,0.0
+PGE,12,Sochaczew,Błonie Pass,False,Błonie,unique,1432013,52.1952,20.6165,0.0
+PGE,13,Głowno,Sosnowiec,False,Sosnowiec,nearest_to_group,1020083,51.8839,19.5789,0.0
+PGE,13,Głowno,Stryków,False,Stryków,unique,1020083,51.9013,19.6043,0.0
+PGE,13,Głowno,Głowno,False,Głowno,unique,1020011,51.9661,19.7201,0.0
+PGE,13,Głowno,Łowicz 2,False,Łowicz,unique,1005011,52.1076,19.9456,0.0
+PGE,13,Głowno,Łowicz 1,False,Łowicz,unique,1005011,52.1076,19.9456,0.0
+PGE,13,Głowno,Jackowice,False,Jackowice,unique,1005102,52.1668,19.798,0.0
+PGE,14,Rawa Mazowiecka,Boryszew,False,Boryszew,unique,1417082,52.1892,21.3128,0.0
+PGE,14,Rawa Mazowiecka,Jasionna,False,Jasionna,nearest_to_group,1015013,52.1149,20.1411,0.0
+PGE,14,Rawa Mazowiecka,Widok,False,Widok,nearest_to_group,1406032,51.896,21.1117,0.0
+PGE,14,Rawa Mazowiecka,Skierniewice,False,Skierniewice,unique,1063011,51.9564,20.1466,0.0
+PGE,14,Rawa Mazowiecka,Słupia,False,Słupia,nearest_to_group,1015092,51.8544,19.9696,0.0
+PGE,14,Rawa Mazowiecka,Odlewnia,False,,unmatched,,,,0.0
+PGE,14,Rawa Mazowiecka,Koluszki,False,Koluszki,unique,1006073,51.7449,19.8174,0.0
+PGE,14,Rawa Mazowiecka,Brzeziny,False,Brzeziny,unique,1021011,51.8004,19.754,0.0
+PGE,14,Rawa Mazowiecka,Żelechlinek,False,Żelechlinek,unique,1016112,51.7111,20.0345,0.0
+PGE,14,Rawa Mazowiecka,Rawa Mazowiecka,False,Rawa Mazowiecka,unique,1013011,51.765,20.2522,0.0
+PGE,14,Rawa Mazowiecka,Skoczykłody,False,Skoczykłody,unique,1015022,51.7943,20.1772,0.0
+PGE,15,Łódź,Ozorków,False,Ozorków,unique,1020021,51.9633,19.2914,20.0
+PGE,15,Łódź,Aleksandrów,False,Aleksandrów,unique,1020043,51.8194,19.3038,20.0
+PGE,15,Łódź,Rudunki,False,Rudunki,unique,1020031,51.8714,19.4271,20.0
+PGE,15,Łódź,Radogoszcz,False,Radogoszcz,unique,1061011,51.8223,19.4304,20.0
+PGE,15,Łódź,Łódź Brzezińska,False,Łódź,unique,1061011,51.7594,19.4586,20.0
+PGE,15,Łódź,Łódź Źródłowa,False,Łódź,unique,1061011,51.7594,19.4586,20.0
+PGE,15,Łódź,Teofilów,False,Teofilów,nearest_to_group,1061011,51.8045,19.3889,20.0
+PGE,15,Łódź,Koziny,False,Koziny,nearest_to_group,1061011,51.7779,19.4274,20.0
+PGE,15,Łódź,Łódź Retkinia,False,Łódź,unique,1061011,51.7594,19.4586,20.0
+PGE,15,Łódź,Łódź Łąkowa,False,Łódź,unique,1061011,51.7594,19.4586,20.0
+PGE,15,Łódź,Łódź Polesie,False,Łódź,unique,1061011,51.7594,19.4586,20.0
+PGE,15,Łódź,Ruda,False,Ruda,nearest_to_group,1003042,51.4135,19.001,20.0
+PGE,15,Łódź,Konstilana,False,,unmatched,,,,20.0
+PGE,15,Łódź,Srebrna,False,Srebrna,nearest_to_group,1008011,51.7491,19.3597,20.0
+PGE,15,Łódź,Lublinek,False,Lublinek,unique,1061011,51.7265,19.3626,20.0
+PGE,15,Łódź,Łódź Drewnowska,False,Łódź,unique,1061011,51.7594,19.4586,20.0
+PGE,15,Łódź,Łódź Śródmieście,False,Łódź,unique,1061011,51.7594,19.4586,20.0
+PGE,15,Łódź,Łódź Milionowa,False,Łódź,unique,1061011,51.7594,19.4586,20.0
+PGE,15,Łódź,Widzew,False,Widzew,unique,1061011,51.761,19.5378,20.0
+PGE,15,Łódź,Łódź Komorniki,False,Łódź,unique,1061011,51.7594,19.4586,20.0
+PGE,15,Łódź,Łódź Lodowa,False,Łódź,unique,1061011,51.7594,19.4586,20.0
+PGE,15,Łódź,Starorudzka,False,,unmatched,,,,20.0
+PGE,15,Łódź,Chojny,False,Chojny,nearest_to_group,1061011,51.733,19.466,20.0
+PGE,15,Łódź,PKP Łódź Olechów,True,Łódź,unique,1061011,51.7594,19.4586,20.0
+PGE,15,Łódź,Kalinko,False,Kalinko,unique,1006103,51.651,19.5489,20.0
+PGE,15,Łódź,PZPB Pabianice,False,Pabianice,unique,1008021,51.6641,19.358,20.0
+PGE,15,Łódź,Maślana,False,,unmatched,,,,20.0
+PGE,15,Łódź,Łódź EC3,True,Łódź,unique,1061011,51.7594,19.4586,20.0
+PGE,15,Łódź,Łódź EC4,True,Łódź,unique,1061011,51.7594,19.4586,20.0
+PGE,16,Poddębice,Poddębice 1,False,Poddębice,unique,1011033,51.893,18.955,0.0
+PGE,16,Poddębice,Poddębice 2,False,Poddębice,unique,1011033,51.893,18.955,0.0
+PGE,16,Poddębice,Szadek,False,Szadek,unique,1019023,51.6917,18.9756,0.0
+PGE,16,Poddębice,Zduńska Wola,False,Zduńska Wola,unique,1019011,51.6019,18.934,0.0
+PGE,16,Poddębice,Łask 2,False,Łask,unique,1003023,51.5903,19.1387,0.0
+PGE,16,Poddębice,Łask 1,False,Łask,unique,1003023,51.5903,19.1387,0.0
+PGE,16,Poddębice,Złota,False,Złota,nearest_to_group,1015022,51.7712,20.1494,0.0
+PGE,16,Poddębice,Sieradz,False,Sieradz,unique,1014011,51.5961,18.7322,0.0
+PGE,16,Poddębice,Jawor,False,Jawor,nearest_to_group,1001083,51.4547,19.0972,0.0
+PGE,16,Poddębice,Wróblew,True,Wróblew,nearest_to_group,1014102,51.6104,18.6173,0.0
+PGE,16,Poddębice,Błaszki,False,Błaszki,unique,1014023,51.6517,18.4377,0.0
+PGE,17,Wieluń,Złoczew,False,Złoczew,unique,1014113,51.4181,18.6058,0.0
+PGE,17,Wieluń,Wieluń,False,Wieluń,unique,1017093,51.221,18.5706,0.0
+PGE,17,Wieluń,Wieluń 2,False,Wieluń,unique,1017093,51.221,18.5706,0.0
+PGE,17,Wieluń,Działoszyn,False,Działoszyn,unique,1009013,51.1169,18.8652,0.0
+PGE,17,Wieluń,Wistka,False,Wistka,nearest_to_group,1009072,51.1447,19.0953,0.0
+PGE,17,Wieluń,Siemkowice,False,Siemkowice,unique,1009062,51.2033,18.9014,0.0
+PGE,17,Wieluń,Rusiec,False,Rusiec,nearest_to_group,1001062,51.3258,18.9896,0.0
+PGE,17,Wieluń,Chociw Łaski,True,Chociw,nearest_to_group,1003042,51.3928,19.0012,0.0
+PGE,17,Wieluń,Kozuby,False,Kozuby,unique,1004052,52.0846,19.2301,0.0
+PGE,18,Bełchatów,Zelów,False,Zelów,unique,1001083,51.4662,19.2212,200.0
+PGE,18,Bełchatów,Bełchatów,False,Bełchatów,unique,1001011,51.3627,19.3651,200.0
+PGE,18,Bełchatów,Bełchatów Zamoście,False,Bełchatów,unique,1001011,51.3627,19.3651,200.0
+PGE,18,Bełchatów,Piaski,False,Piaski,unmatched,,,,200.0
+PGE,18,Bełchatów,Kleszczów,True,Kleszczów,nearest_to_group,1001042,51.2228,19.3049,200.0
+PGE,18,Bełchatów,Żłobnica,True,Żłobnica,unique,1001042,51.2255,19.2558,200.0
+PGE,18,Bełchatów,Bogumiłów,True,Bogumiłów,nearest_to_group,1001042,51.2605,19.2351,200.0
+PGE,18,Bełchatów,Karolów,True,Karolów,nearest_to_group,1001042,51.2598,19.2365,200.0
+PGE,18,Bełchatów,Grzymalin,True,,unmatched,,,,200.0
+PGE,18,Bełchatów,Elektrownia Bełchatów,True,,unmatched,,,,200.0
+PGE,18,Bełchatów,Rogowiec Stary,False,Rogowiec,unique,1001042,51.2763,19.3057,200.0
+PGE,19,Piotrków,Wolbórz,False,Wolbórz,unique,1010113,51.505,19.83,85.0
+PGE,19,Piotrków,Bronisławów,False,Bronisławów,nearest_to_group,1010113,51.4407,19.9026,85.0
+PGE,19,Piotrków,Sulejów,False,Sulejów,unique,1010093,51.3542,19.8853,85.0
+PGE,19,Piotrków,Pioma,False,,unmatched,,,,85.0
+PGE,19,Piotrków,Bełchatów,False,Bełchatów,unique,1001011,51.3627,19.3651,85.0
+PGE,19,Piotrków,Piotrków Wschód,False,Piotrków,unique,1062011,51.4092,19.6856,85.0
+PGE,19,Piotrków,Gorzkowice,False,Gorzkowice,unique,1010032,51.2151,19.5965,85.0
+PGE,19,Piotrków,Radomsko Komuna Paryska,False,Radomsko,unique,1012011,51.0675,19.4444,85.0
+PGE,19,Piotrków,Stobiecko,False,,unmatched,,,,85.0
+PGE,19,Piotrków,Radomsko 2 Południe,False,Radomsko,unique,1012011,51.0675,19.4444,85.0
+PGE,20,Tomaszów Mazowiecki,Brójce,False,Brójce,unique,1006032,51.6639,19.6485,25.0
+PGE,20,Tomaszów Mazowiecki,Łaznów,False,Łaznów,unique,1016072,51.6281,19.7832,25.0
+PGE,20,Tomaszów Mazowiecki,Niewiadów,True,Niewiadów,unique,1016103,51.6188,19.9027,25.0
+PGE,20,Tomaszów Mazowiecki,Tomaszów 2,False,Tomaszów,nearest_to_group,1016011,51.5314,20.0085,25.0
+PGE,20,Tomaszów Mazowiecki,Wistom,False,,unmatched,,,,25.0
+PGE,20,Tomaszów Mazowiecki,Tomaszów 1,False,Tomaszów,nearest_to_group,1016011,51.5314,20.0085,25.0
+PGE,20,Tomaszów Mazowiecki,Rolland,False,,unmatched,,,,25.0
+PGE,20,Tomaszów Mazowiecki,Opoczno,False,Opoczno,unique,1007043,51.3769,20.2865,25.0
+PGE,20,Tomaszów Mazowiecki,Ceramika Opoczno,False,,unmatched,,,,25.0
+PGE,20,Tomaszów Mazowiecki,Sławno,False,Sławno,nearest_to_group,1007072,51.3909,20.1411,25.0
+PGE,21,Grójec,Żurawia,False,Żurawia,unique,1013023,51.8014,20.4437,95.0
+PGE,21,Grójec,Rylsk,True,Rylsk,unique,1013052,51.7302,20.433,95.0
+PGE,21,Grójec,Roszkowa Wola,False,Roszkowa Wola,unique,1016082,51.6161,20.414,95.0
+PGE,21,Grójec,Mogielnica,False,Mogielnica,unique,1406073,51.6936,20.7215,95.0
+PGE,21,Grójec,Białobrzegi,False,Białobrzegi,unique,1401013,51.6454,20.9539,95.0
+PGE,21,Grójec,Dobieszyn,False,Dobieszyn,nearest_to_group,1401052,51.6256,21.1845,95.0
+PGE,21,Grójec,Błędów,False,Błędów,nearest_to_group,1406022,51.7774,20.6967,95.0
+PGE,21,Grójec,Ferrero,True,,unmatched,,,,95.0
+PGE,21,Grójec,Grójec 2,False,Grójec,unique,1406053,51.8655,20.8667,95.0
+PGE,21,Grójec,Tarczyn,False,Tarczyn,unique,1418063,51.9808,20.8349,95.0
+PGE,21,Grójec,Grójec,False,Grójec,unique,1406053,51.8655,20.8667,95.0
+PGE,21,Grójec,Sękocin,False,,unmatched,,,,95.0
+PGE,21,Grójec,Konstancin,False,Konstancin,unique,1418023,52.0939,21.1176,95.0
+PGE,21,Grójec,Góra Kalwaria,False,Góra Kalwaria,unique,1418013,51.9817,21.216,95.0
+PGE,21,Grójec,Podstacja Trakcyjna Czachówek,False,,unmatched,,,,95.0
+PGE,21,Grójec,Warka,False,Warka,unique,1406113,51.7869,21.1833,95.0
+PGE,21,Grójec,Michalczew,False,Michalczew,unique,1406113,51.843,21.1165,95.0
+PGE,22,Mińsk Mazowiecki,Zakręt,False,Zakręt,nearest_to_group,1417082,52.2202,21.2661,0.0
+PGE,22,Mińsk Mazowiecki,Józefów,False,Józefów,nearest_to_group,1412112,52.1306,21.4893,0.0
+PGE,22,Mińsk Mazowiecki,Otwock,False,Otwock,unique,1417021,52.1088,21.2649,0.0
+PGE,22,Mińsk Mazowiecki,Świerk,False,Świerk,unique,1417021,52.1123,21.3444,0.0
+PGE,22,Mińsk Mazowiecki,Mińsk Mazowiecki,False,Mińsk Mazowiecki,unique,1412011,52.1793,21.5721,0.0
+PGE,22,Mińsk Mazowiecki,Anielina,False,Anielina,unique,1412011,52.1661,21.5751,0.0
+PGE,22,Mińsk Mazowiecki,Mrozy,False,Mrozy,unique,1412123,52.1656,21.8026,0.0
+PGE,22,Mińsk Mazowiecki,Wola Karczewska,False,Wola Karczewska,unique,1417082,52.127,21.3914,0.0
+PGE,22,Mińsk Mazowiecki,Pilawa,False,Pilawa,unique,1403103,51.9588,21.5332,0.0
+PGE,22,Mińsk Mazowiecki,Garwolin,False,Garwolin,unique,1403011,51.8972,21.6149,0.0
+PGE,23,Siedlce,Korczew,False,Korczew,nearest_to_group,1426022,52.3541,22.6114,35.0
+PGE,23,Siedlce,Kotuń,False,Kotuń,unique,1426032,52.1779,22.0701,35.0
+PGE,23,Siedlce,Siedlce,False,Siedlce,unique,1464011,52.1637,22.2876,35.0
+PGE,23,Siedlce,Siedlce Myśliwska,False,Siedlce,unique,1464011,52.1637,22.2876,35.0
+PGE,23,Siedlce,Siedlce Przemysł,False,Siedlce,unique,1464011,52.1637,22.2876,35.0
+PGE,24,Biała Podlaska,Łosice,False,Łosice,unique,1410023,52.211,22.7177,0.0
+PGE,24,Biała Podlaska,Hołowczyce,False,,unmatched,,,,0.0
+PGE,24,Biała Podlaska,Janów Podlaski,False,Janów Podlaski,unique,0601053,52.1956,23.2106,0.0
+PGE,24,Biała Podlaska,Huszlew,False,Huszlew,unique,1410012,52.1374,22.8399,0.0
+PGE,24,Biała Podlaska,Międzyrzec Podlaski,False,Międzyrzec Podlaski,unique,0601011,51.9839,22.783,0.0
+PGE,24,Biała Podlaska,Biała Podlaska Wola,False,Biała Podlaska,unique,0661011,52.0324,23.1165,0.0
+PGE,24,Biała Podlaska,Biała Podlaska Sitnicka,False,Biała Podlaska,unique,0661011,52.0324,23.1165,0.0
+PGE,24,Biała Podlaska,Wólka Dobryńska,False,Wólka Dobryńska,unique,0601192,52.0372,23.4767,0.0
+PGE,24,Biała Podlaska,Piszczac,False,Piszczac,unique,0601113,51.981,23.376,0.0
+PGE,24,Biała Podlaska,Wisznice,False,Wisznice,unique,0601182,51.7889,23.2083,0.0
+PGE,24,Biała Podlaska,Parczew,False,Parczew,unique,0613043,51.6406,22.8997,0.0
+PGE,25,Łuków,Stoczek Łukowski,False,Stoczek Łukowski,unique,0611021,51.9616,21.9687,120.0
+PGE,25,Łuków,Łuków,False,Łuków,unique,0611011,51.9282,22.3802,120.0
+PGE,25,Łuków,Radzyń,False,Radzyń,unique,0615011,51.7829,22.6214,120.0
+PGE,25,Łuków,Kock,False,Kock,unique,0608063,51.6399,22.4441,120.0
+PGE,25,Łuków,Michów,False,Michów,unique,0608082,51.5233,22.3144,120.0
+PGE,25,Łuków,Lubartów,False,Lubartów,unique,0608011,51.4623,22.6088,120.0
+PGE,26,Puławy,Świerze,False,,unmatched,,,,0.0
+PGE,26,Puławy,Kozienice Miasto,False,Kozienice,unique,1407053,51.5842,21.5491,0.0
+PGE,26,Puławy,Pionki,False,Pionki,unique,1425011,51.4757,21.4501,0.0
+PGE,26,Puławy,Pionki Pronit,False,Pionki,unique,1425011,51.4757,21.4501,0.0
+PGE,26,Puławy,Sobolew,False,Sobolew,nearest_to_group,1403112,51.7398,21.6703,0.0
+PGE,26,Puławy,Ryki,False,Ryki,unique,0616043,51.6257,21.9325,0.0
+PGE,26,Puławy,Dęblin,False,Dęblin,unique,0616011,51.5615,21.8428,0.0
+PGE,26,Puławy,Puławy Rudy,False,Puławy,unique,0614011,51.4165,21.9692,0.0
+PGE,26,Puławy,Puławy Kępa,False,Puławy,unique,0614011,51.4165,21.9692,0.0
+PGE,26,Puławy,Kazimierz,False,Kazimierz,unique,0614043,51.3221,21.9474,0.0
+PGE,26,Puławy,Klementowice,False,Klementowice,unique,0614063,51.3554,22.1287,0.0
+PGE,26,Puławy,Nałęczów,False,Nałęczów,unique,0614083,51.2877,22.2149,0.0
+PGE,27,Radom,Jedlińsk,False,Jedlińsk,unique,1425052,51.5143,21.124,50.0
+PGE,27,Radom,Radom Gołębiów,False,Radom,unique,1463011,51.4007,21.1578,50.0
+PGE,27,Radom,Radom Północ,False,Radom,unique,1463011,51.4007,21.1578,50.0
+PGE,27,Radom,Radom Zamłynie,False,Radom,unique,1463011,51.4007,21.1578,50.0
+PGE,27,Radom,Radom Centralna,False,Radom,unique,1463011,51.4007,21.1578,50.0
+PGE,27,Radom,Radom Południe,False,Radom,unique,1463011,51.4007,21.1578,50.0
+PGE,27,Radom,Radom Podkanów,False,Radom,unique,1463011,51.4007,21.1578,50.0
+PGE,27,Radom,Chronówek,False,Chronówek,unique,1430042,51.3571,20.9595,50.0
+PGE,27,Radom,Przysucha,False,Przysucha,unique,1423063,51.3587,20.6287,50.0
+PGE,27,Radom,Radzice,False,,unmatched,,,,50.0
+PGE,27,Radom,Drzewica,False,Drzewica,unique,1007023,51.4506,20.4772,50.0
+PGE,28,Małogoszcz,Stawowice,True,Stawowice,unique,1007052,51.3033,20.1704,20.0
+PGE,28,Małogoszcz,Myślibórz,False,Myślibórz,unique,1007083,51.2378,20.1196,20.0
+PGE,28,Małogoszcz,Pląskowice,True,Pląskowice,unique,2605012,51.1519,20.071,20.0
+PGE,28,Małogoszcz,Przedbórz,False,Przedbórz,unique,1012113,51.0875,19.8739,20.0
+PGE,28,Małogoszcz,Szreniawa,False,Szreniawa,nearest_to_group,2605012,51.0721,20.0628,20.0
+PGE,28,Małogoszcz,Oleszno,False,Oleszno,unique,2613022,50.9415,20.0446,20.0
+PGE,28,Małogoszcz,Włoszczowa,False,Włoszczowa,unique,2613063,50.8523,19.9676,20.0
+PGE,28,Małogoszcz,Małogoszcz,False,Małogoszcz,unique,2602033,50.812,20.264,20.0
+PGE,29,Końskie,Końskie Zachód,False,Końskie,unique,2605033,51.1913,20.4072,0.0
+PGE,29,Końskie,Końskie Polmo,True,Końskie,unique,2605033,51.1913,20.4072,0.0
+PGE,29,Końskie,Końskie,False,Końskie,unique,2605033,51.1913,20.4072,0.0
+PGE,29,Końskie,Stąporków,False,Stąporków,unique,2605083,51.1374,20.5719,0.0
+PGE,29,Końskie,Bór,False,Bór,nearest_to_group,2610011,51.0925,20.8188,0.0
+PGE,29,Końskie,Suchedniów,False,Suchedniów,unique,2610053,51.0477,20.8292,0.0
+PGE,29,Końskie,Występa,False,Występa,unique,2610032,50.9846,20.7411,0.0
+PGE,29,Końskie,Zakłady Metalowe Skarżysko,False,,unmatched,,,,0.0
+PGE,29,Końskie,Skarżysko Południe,False,Skarżysko,unique,2610011,51.113,20.8718,0.0
+PGE,29,Końskie,Podemłynek,False,Podemłynek,unique,2610011,51.1235,20.9026,0.0
+PGE,29,Końskie,Skarżysko Północ,False,Skarżysko,unique,2610011,51.113,20.8718,0.0
+PGE,29,Końskie,Szydłowiec,False,Szydłowiec,unique,1430053,51.2244,20.8578,0.0
+PGE,29,Końskie,Iłża 2,True,Iłża,unique,1425033,51.1637,21.237,0.0
+PGE,29,Końskie,Starachowice,False,Starachowice,unique,2611011,51.0509,21.0637,0.0
+PGE,29,Końskie,Iłża,False,Iłża,unique,1425033,51.1637,21.237,0.0
+PGE,29,Końskie,Starachowice Północ,False,Starachowice,unique,2611011,51.0509,21.0637,0.0
+PGE,29,Końskie,Szerzawy,False,Szerzawy,unique,2611042,50.951,21.0379,0.0
+PGE,29,Końskie,Nowa Słupia,False,Nowa Słupia,unique,2604133,50.8638,21.0899,0.0
+PGE,30,Ostrowiec,Zwoleń,False,Zwoleń,unique,1436053,51.3555,21.5877,0.0
+PGE,30,Ostrowiec,Lipsko,False,Lipsko,unique,1409033,51.1582,21.65,0.0
+PGE,30,Ostrowiec,Opatów,False,Opatów,unique,2606043,50.8014,21.424,0.0
+PGE,30,Ostrowiec,Kunów,False,Kunów,unique,2607053,50.9549,21.2795,0.0
+PGE,30,Ostrowiec,Ostrowiec GPZ1,False,Ostrowiec,unique,2607011,50.9438,21.394,0.0
+PGE,30,Ostrowiec,Ostrowiec Huta,True,Ostrowiec,unique,2607011,50.9438,21.394,0.0
+PGE,30,Ostrowiec,Ożarów Miasto,False,Ożarów,nearest_to_group,2606053,50.8875,21.6665,0.0
+PGE,31,Poniatowa,Bełżyce,False,Bełżyce,unique,0609013,51.1746,22.2819,0.0
+PGE,31,Poniatowa,Poniatowa,False,Poniatowa,unique,0612063,51.1929,22.0647,0.0
+PGE,31,Poniatowa,Poniatowa EDA,False,Poniatowa,unique,0612063,51.1929,22.0647,0.0
+PGE,31,Poniatowa,Opole Lubelskie,False,Opole Lubelskie,unique,0612053,51.1474,21.9691,0.0
+PGE,31,Poniatowa,Chruślina,False,Chruślina,unique,0612023,51.035,21.9912,0.0
+PGE,31,Poniatowa,Budzyń,False,Budzyń,nearest_to_group,0612012,51.118,22.1031,0.0
+PGE,31,Poniatowa,Wilkołaz,True,,unmatched,,,,0.0
+PGE,31,Poniatowa,Annopol,False,Annopol,unique,0607023,50.8854,21.8569,0.0
+PGE,32,Lublin,Garbów,False,Garbów,nearest_to_group,0609042,51.3551,22.3294,0.0
+PGE,32,Lublin,Bursaki,False,Bursaki,nearest_to_group,0663011,51.2733,22.5703,0.0
+PGE,32,Lublin,Lublin Północ,False,Lublin,unique,0663011,51.2511,22.5751,0.0
+PGE,32,Lublin,Lublin Czechów,False,Lublin,unique,0663011,51.2511,22.5751,0.0
+PGE,32,Lublin,Lublin UMCS,False,Lublin,unique,0663011,51.2511,22.5751,0.0
+PGE,32,Lublin,Lublin Czuby,False,Lublin,unique,0663011,51.2511,22.5751,0.0
+PGE,32,Lublin,Wrotków,False,Wrotków,unique,0663011,51.2158,22.547,0.0
+PGE,32,Lublin,Lublin Śródmieście,False,Lublin,unique,0663011,51.2511,22.5751,0.0
+PGE,32,Lublin,Lublin Elektrownia,False,Lublin,unique,0663011,51.2511,22.5751,0.0
+PGE,32,Lublin,Lublin Dziesiąta,False,Lublin,unique,0663011,51.2511,22.5751,0.0
+PGE,32,Lublin,Lublin Hajdów,False,Lublin,unique,0663011,51.2511,22.5751,0.0
+PGE,32,Lublin,Lublin Wschód,False,Lublin,unique,0663011,51.2511,22.5751,0.0
+PGE,32,Lublin,Lublin Odlewnia,False,Lublin,unique,0663011,51.2511,22.5751,0.0
+PGE,32,Lublin,Lublin Felin,False,Lublin,unique,0663011,51.2511,22.5751,0.0
+PGE,32,Lublin,Lublin EC2,True,Lublin,unique,0663011,51.2511,22.5751,0.0
+PGE,32,Lublin,Świdnik,False,Świdnik,unique,0617011,51.2159,22.6987,0.0
+PGE,33,Łęczna,Ostrów Lubelski,False,Ostrów Lubelski,unique,0608103,51.4974,22.855,190.0
+PGE,33,Łęczna,Łęczna,False,Łęczna,unique,0610033,51.3003,22.8872,190.0
+PGE,33,Łęczna,Cyców,False,Cyców,unique,0610012,51.3041,23.133,190.0
+PGE,33,Łęczna,Biskupice WOE,False,Biskupice,nearest_to_group,0617052,51.1524,22.9451,190.0
+PGE,33,Łęczna,Rejowiec,False,Rejowiec,nearest_to_group,0603011,51.1188,23.2467,190.0
+PGE,33,Łęczna,Krasnystaw,False,Krasnystaw,unique,0606011,50.9845,23.1733,190.0
+PGE,33,Łęczna,Krasnystaw Rońsko,False,Krasnystaw,unique,0606011,50.9845,23.1733,190.0
+PGE,34,Chełm,Lubień,False,Lubień,nearest_to_group,0619082,51.5587,23.3089,0.0
+PGE,34,Chełm,Włodawa,False,Włodawa,unique,0619011,51.5447,23.5479,0.0
+PGE,34,Chełm,Macoszyn,False,,unmatched,,,,0.0
+PGE,34,Chełm,Chełm Kolejowa,False,Chełm,unique,0662011,51.1336,23.4702,0.0
+PGE,34,Chełm,Chełm Północ,False,Chełm,unique,0662011,51.1336,23.4702,0.0
+PGE,34,Chełm,Chełm Południowa,False,Chełm,unique,0662011,51.1336,23.4702,0.0
+PGE,34,Chełm,Dorohusk,False,Dorohusk,unique,0603042,51.1584,23.8023,0.0
+PGE,34,Chełm,Wojsławice,False,Wojsławice,nearest_to_group,0603132,50.9187,23.5489,0.0
+PGE,35,Zamość,Żółkiewka,False,,unmatched,,,,10.0
+PGE,35,Zamość,Szczebrzeszyn,False,Szczebrzeszyn,unique,0620133,50.6949,22.9795,10.0
+PGE,35,Zamość,Zamość Janowice,False,Zamość,unique,0664011,50.7232,23.252,10.0
+PGE,35,Zamość,Zamość Majdan,False,Zamość,unique,0664011,50.7232,23.252,10.0
+PGE,35,Zamość,Werbkowice,False,Werbkowice,unique,0604082,50.7506,23.7675,10.0
+PGE,35,Zamość,Hrubieszów,False,Hrubieszów,unique,0604011,50.8049,23.8915,10.0
+PGE,35,Zamość,Hrubieszów Południowy,False,Hrubieszów,unique,0604011,50.8049,23.8915,10.0
+PGE,36,Stalowa Wola,Dzwola,False,Dzwola,unique,0605032,50.6963,22.5676,0.0
+PGE,36,Stalowa Wola,Janów Lubelski,False,Janów Lubelski,unique,0605053,50.7067,22.4107,0.0
+PGE,36,Stalowa Wola,Polichna,True,,unmatched,,,,0.0
+PGE,36,Stalowa Wola,Zaklików,False,Zaklików,unique,1818053,50.7559,22.102,0.0
+PGE,36,Stalowa Wola,Sandomierz,False,Sandomierz,unique,2609011,50.6797,21.7491,0.0
+PGE,36,Stalowa Wola,Stalowa Wola Miasto,False,Stalowa Wola,unique,1818011,50.5684,22.0656,0.0
+PGE,36,Stalowa Wola,Stalowa Wola Posanie,False,Stalowa Wola,unique,1818011,50.5684,22.0656,0.0
+PGE,36,Stalowa Wola,Gorzyce,False,Gorzyce,nearest_to_group,1820022,50.669,21.835,0.0
+PGE,36,Stalowa Wola,Gerlachów,False,,unmatched,,,,0.0
+PGE,37,Tarnobrzeg,Trześń,False,Trześń,nearest_to_group,2609011,50.6571,21.771,190.0
+PGE,37,Tarnobrzeg,Huta Szkła Sandomierz,False,Huta,nearest_to_group,0607023,50.8927,21.9122,190.0
+PGE,37,Tarnobrzeg,Tarnobrzeg,False,Tarnobrzeg,unique,1864011,50.5692,21.6775,190.0
+PGE,37,Tarnobrzeg,Jeziorko,False,Jeziorko,nearest_to_group,2604133,50.8935,21.0173,190.0
+PGE,37,Tarnobrzeg,Olendry,False,Olendry,unmatched,,,,190.0
+PGE,37,Tarnobrzeg,Machów GPZ1,True,Machów,unique,0612072,51.2415,21.8313,190.0
+PGE,37,Tarnobrzeg,Machów,False,Machów,unique,0612072,51.2415,21.8313,190.0
+PGE,37,Tarnobrzeg,Piaseczno WOE,False,Piaseczno,unmatched,,,,190.0
+PGE,37,Tarnobrzeg,Siarka Osiek,True,,unmatched,,,,190.0
+PGE,37,Tarnobrzeg,Klimontów,False,Klimontów,unique,2609033,50.6566,21.4509,190.0
+PGE,37,Tarnobrzeg,Nowa Dęba,False,Nowa Dęba,unique,1820043,50.4164,21.7503,190.0
+PGE,38,Kielce,Promnik,False,Promnik,nearest_to_group,2604182,50.9209,20.4274,25.0
+PGE,38,Kielce,Kielce Niwachlów,False,Kielce,unique,2661011,50.8717,20.6315,25.0
+PGE,38,Kielce,Kielce Karczówka,False,Kielce,unique,2661011,50.8717,20.6315,25.0
+PGE,38,Kielce,EC Kielce,False,Kielce,unique,2661011,50.8717,20.6315,25.0
+PGE,38,Kielce,Kielce Armatury,False,Kielce,unique,2661011,50.8717,20.6315,25.0
+PGE,38,Kielce,Kielce ZWM,False,Kielce,unique,2661011,50.8717,20.6315,25.0
+PGE,38,Kielce,Kielce Północ,False,Kielce,unique,2661011,50.8717,20.6315,25.0
+PGE,38,Kielce,Kielce Wschód,False,Kielce,unique,2661011,50.8717,20.6315,25.0
+PGE,38,Kielce,Kielce Południe,False,Kielce,unique,2661011,50.8717,20.6315,25.0
+PGE,38,Kielce,Browar Belgia,True,,unmatched,,,,25.0
+PGE,39,Jędrzejów,Wolica,False,Wolica,nearest_to_group,2602023,50.6295,20.3638,0.0
+PGE,39,Jędrzejów,Jędrzejów,False,Jędrzejów,unique,2602023,50.6397,20.3044,0.0
+PGE,39,Jędrzejów,Jędrzejów 2,False,Jędrzejów,unique,2602023,50.6397,20.3044,0.0
+PGE,39,Jędrzejów,Sędziszów,False,Sędziszów,nearest_to_group,2602063,50.5641,20.0521,0.0
+PGE,39,Jędrzejów,Miechów,False,Miechów,unique,1208053,50.3558,20.0286,0.0
+PGE,40,Pińczów,Morawica,False,Morawica,unique,2604123,50.7451,20.6203,0.0
+PGE,40,Pińczów,Chmielnik,False,Chmielnik,unique,2604043,50.6143,20.7518,0.0
+PGE,40,Pińczów,Stawiany,True,Stawiany,unique,2608022,50.593,20.6051,0.0
+PGE,40,Pińczów,Busko,False,Busko,unique,2601013,50.4707,20.7197,0.0
+PGE,40,Pińczów,Busko Zdrój,False,Busko Zdrój,unique,2601013,50.4707,20.7197,0.0
+PGE,40,Pińczów,Kije,False,Kije,nearest_to_group,2608022,50.6073,20.5714,0.0
+PGE,40,Pińczów,Pińczów 2,True,Pińczów,unique,2608043,50.5206,20.5266,0.0
+PGE,40,Pińczów,Pińczów,False,Pińczów,unique,2608043,50.5206,20.5266,0.0
+PGE,40,Pińczów,Działoszyce,False,Działoszyce,unique,2608013,50.3656,20.3517,0.0
+PGE,40,Pińczów,Bejsce,False,Bejsce,unique,2603012,50.2394,20.5994,0.0
+PGE,40,Pińczów,Kazimierza Wielka,False,Kazimierza Wielka,unique,2603033,50.2655,20.4933,0.0
+PGE,41,Mielec,Cegielnia Oleśnica,True,Cegielnia,nearest_to_group,2609043,50.5915,21.5673,0.0
+PGE,41,Mielec,Stopnica,True,Stopnica,unique,2601063,50.4397,20.9394,0.0
+PGE,41,Mielec,Grzybów 2,False,Grzybów,nearest_to_group,1811102,50.2493,21.3578,0.0
+PGE,41,Mielec,Grzybów,False,Grzybów,nearest_to_group,1811102,50.2493,21.3578,0.0
+PGE,41,Mielec,Staszów,False,Staszów,unique,2612073,50.5649,21.167,0.0
+PGE,41,Mielec,Mielec,False,Mielec,unique,1811011,50.288,21.4207,0.0
+PGE,41,Mielec,Mielec Smoczka,False,Mielec,unique,1811011,50.288,21.4207,0.0
+PGE,42,Rzeszów,Kolbuszowa,False,Kolbuszowa,unique,1806023,50.2432,21.7741,50.0
+PGE,42,Rzeszów,Ropczyce,False,Ropczyce,unique,1815033,50.0529,21.611,50.0
+PGE,42,Rzeszów,Sędziszów Małopolski,False,Sędziszów Małopolski,unique,1815043,50.071,21.702,50.0
+PGE,42,Rzeszów,Babica,False,Babica,nearest_to_group,1819012,49.9347,21.8989,50.0
+PGE,42,Rzeszów,Husów,False,Husów,unique,1810052,49.9779,22.2889,50.0
+PGE,42,Rzeszów,Łańcut,False,Łańcut,unique,1810011,50.0657,22.2274,50.0
+PGE,42,Rzeszów,Wysoka Głogowska,False,Wysoka Głogowska,unique,1816063,50.1572,22.0223,50.0
+PGE,42,Rzeszów,Jasionka,False,Jasionka,nearest_to_group,1816132,50.1197,22.0605,50.0
+PGE,42,Rzeszów,Głogów Małopolski,False,Głogów Małopolski,unique,1816063,50.1511,21.9602,50.0
+PGE,42,Rzeszów,Budy Głogowskie,True,Budy Głogowskie,unique,1816063,50.156,21.9097,50.0
+PGE,42,Rzeszów,Rzeszów Dworzysko,False,Rzeszów,unique,1863011,50.0411,21.9991,50.0
+PGE,42,Rzeszów,Rzeszów Zaczernie,False,Rzeszów,unique,1863011,50.0411,21.9991,50.0
+PGE,42,Rzeszów,Rzeszów Staromieście,False,Rzeszów,unique,1863011,50.0411,21.9991,50.0
+PGE,42,Rzeszów,Rzeszów EC,False,Rzeszów,unique,1863011,50.0411,21.9991,50.0
+PGE,42,Rzeszów,Rzeszów Centralna,False,Rzeszów,unique,1863011,50.0411,21.9991,50.0
+PGE,42,Rzeszów,Rzeszów Nowe Miasto,False,Rzeszów,unique,1863011,50.0411,21.9991,50.0
+PGE,42,Rzeszów,Rzeszów Krasne,False,Rzeszów,unique,1863011,50.0411,21.9991,50.0
+PGE,42,Rzeszów,Rzeszów DMS,False,Rzeszów,unique,1863011,50.0411,21.9991,50.0
+PGE,42,Rzeszów,Staroniwa,False,Staroniwa,unique,1863011,50.0287,21.9602,50.0
+PGE,42,Rzeszów,Rzeszów Baranówka,False,Rzeszów,unique,1863011,50.0411,21.9991,50.0
+PGE,42,Rzeszów,Świlcza,True,Świlcza,unique,1816122,50.0717,21.8984,50.0
+PGE,43,Biłgoraj,Nisko,False,Nisko,unique,1812053,50.5185,22.1477,90.0
+PGE,43,Biłgoraj,Harasiuki,False,Harasiuki,unique,1812012,50.4728,22.4874,90.0
+PGE,43,Biłgoraj,Biłgoraj,False,Biłgoraj,unique,0602011,50.5355,22.7203,90.0
+PGE,43,Biłgoraj,Biłgoraj Południowy,False,Biłgoraj,unique,0602011,50.5355,22.7203,90.0
+PGE,43,Biłgoraj,Tarnogród,False,Tarnogród,unique,0602123,50.3608,22.7419,90.0
+PGE,43,Biłgoraj,Sieniawa,False,Sieniawa,unique,1814073,50.1778,22.6096,90.0
+PGE,43,Biłgoraj,Leżajsk,False,Leżajsk,unique,1808011,50.263,22.4183,90.0
+PGE,43,Biłgoraj,Rudnik,False,Rudnik,unique,1812063,50.4416,22.2466,90.0
+PGE,43,Biłgoraj,Sokołów,False,Sokołów,nearest_to_group,1816113,50.2303,22.12,90.0
+PGE,44,Tomaszów Lubelski,Poturzyn,False,Poturzyn,unique,0618102,50.5618,23.9375,0.0
+PGE,44,Tomaszów Lubelski,Tyszowce,False,Tyszowce,unique,0618123,50.6157,23.7021,0.0
+PGE,44,Tomaszów Lubelski,Ulhówek,False,Ulhówek,unique,0618132,50.4497,23.7864,0.0
+PGE,44,Tomaszów Lubelski,Tomaszów Południe,False,Tomaszów,nearest_to_group,0618011,50.4505,23.4177,0.0
+PGE,44,Tomaszów Lubelski,Tomaszów Północ,False,Tomaszów,nearest_to_group,0618011,50.4505,23.4177,0.0
+PGE,44,Tomaszów Lubelski,Krasnobród,False,Krasnobród,unique,0620043,50.546,23.2118,0.0
+PGE,44,Tomaszów Lubelski,Józefów,False,Józefów,nearest_to_group,0602073,50.4808,23.0551,0.0
+PGE,44,Tomaszów Lubelski,Lubaczów,False,Lubaczów,unique,1809011,50.1574,23.1224,0.0
+PGE,44,Tomaszów Lubelski,Korczowa,False,Korczowa,unique,1804082,49.9594,23.0773,0.0
+PGE,45,Przemyśl,Munina,False,Munina,unique,1804042,49.9999,22.7283,130.0
+PGE,45,Przemyśl,Jarosław,False,Jarosław,unique,1804011,50.0188,22.6835,130.0
+PGE,45,Przemyśl,Jarosław Północ,False,Jarosław,unique,1804011,50.0188,22.6835,130.0
+PGE,45,Przemyśl,Przeworsk,False,Przeworsk,unique,1814011,50.0587,22.4937,130.0
+PGE,45,Przemyśl,Przemyśl,False,Przemyśl,unique,1862011,49.7823,22.7745,130.0
+PGE,45,Przemyśl,Radymno,False,Radymno,unique,1804021,49.9516,22.8186,130.0
+PGE,45,Przemyśl,Przemyśl Przekopana,False,Przemyśl,unique,1862011,49.7823,22.7745,130.0
+PGE,45,Przemyśl,Przemyśl Bakończyce,False,Przemyśl,unique,1862011,49.7823,22.7745,130.0
+PGE,45,Przemyśl,Przemyśl Głęboka,False,Przemyśl,unique,1862011,49.7823,22.7745,130.0
+PGE,45,Przemyśl,Bircza,False,Bircza,unique,1813013,49.6917,22.4778,130.0
+PGE,45,Przemyśl,Pruchnik,False,Pruchnik,unique,1804073,49.9061,22.5155,130.0
+PGE,46,Krosno,Strzyżów,False,Strzyżów,unique,1819043,49.8704,21.794,155.0
+PGE,46,Krosno,Krosno,False,Krosno,unique,1861011,49.692,21.767,155.0
+PGE,46,Krosno,Krosno Podkarpacka,False,Krosno,unique,1861011,49.692,21.767,155.0
+PGE,46,Krosno,Krosno Wisze,False,Krosno,unique,1861011,49.692,21.767,155.0
+PGE,46,Krosno,Iwonicz,False,Iwonicz,unique,1807033,49.566,21.7928,155.0
+PGE,46,Krosno,Dukla,False,Dukla,unique,1807023,49.555,21.6831,155.0
+PGE,46,Krosno,Nowy Żmigród,False,Nowy Żmigród,unique,1805072,49.6035,21.5236,155.0
+PGE,46,Krosno,Niegłowice,False,Niegłowice,nearest_to_group,1805042,49.7061,21.4599,155.0
+PGE,46,Krosno,Hankówka,False,Hankówka,unique,1805011,49.7402,21.5062,155.0
+PGE,46,Krosno,Biecz,False,Biecz,unique,1205023,49.731,21.2538,155.0
+PGE,47,Sanok,Dynów,False,Dynów,unique,1816011,49.8184,22.228,120.0
+PGE,47,Sanok,Sanok Trepcza,False,Sanok,unique,1817011,49.5599,22.2022,120.0
+PGE,47,Sanok,Stomil Sanok,True,,unmatched,,,,120.0
+PGE,47,Sanok,Sanok,False,Sanok,unique,1817011,49.5599,22.2022,120.0
+PGE,47,Sanok,Brzozów,False,Brzozów,unique,1802013,49.6943,22.0194,120.0
+PGE,47,Sanok,Besko,False,Besko,unique,1817022,49.5902,21.955,120.0
+PGE,47,Sanok,Rzepedź,False,Rzepedź,unique,1817042,49.3818,22.1156,120.0
+PGE,47,Sanok,Lesko,False,Lesko,unique,1821033,49.4718,22.3285,120.0
+PGE,47,Sanok,Solina,True,Solina,unique,1821052,49.4007,22.4492,120.0
+PGE,47,Sanok,Ustrzyki,False,Ustrzyki,unique,1801083,49.43,22.5869,120.0
+Energa,1,Dunowo,Białogard,False,Białogard,unique,3201011,54.0079,15.9859,10.0
+Energa,1,Dunowo,Dunowo,False,Dunowo,unique,3209082,54.1091,16.1068,10.0
+Energa,1,Dunowo,Dygowo,False,Dygowo,unique,3208022,54.1307,15.7192,10.0
+Energa,1,Dunowo,Gościno,False,Gościno,unique,3208033,54.0542,15.65,10.0
+Energa,1,Dunowo,Karlino,False,Karlino,unique,3201033,54.0375,15.88,10.0
+Energa,1,Dunowo,Karścino,False,Karścino,unique,3201033,54.0549,15.7909,10.0
+Energa,1,Dunowo,Karcino,False,Karcino,unique,3208042,54.1276,15.3972,10.0
+Energa,1,Dunowo,Kukinia,False,Kukinia,unique,3208072,54.1664,15.7591,10.0
+Energa,1,Dunowo,Kołobrzeg 6 Dywizji,False,Kołobrzeg,unique,3208011,54.1798,15.5725,10.0
+Energa,1,Dunowo,Kołobrzeg Koszalińska,False,Kołobrzeg,unique,3208011,54.1798,15.5725,10.0
+Energa,1,Dunowo,Mołtowo,False,Mołtowo,unique,3208033,54.0547,15.6857,10.0
+Energa,1,Dunowo,Myślino,False,Myślino,unique,3208033,54.0296,15.6935,10.0
+Energa,1,Dunowo,Parnowo,False,Parnowo,unique,3209022,54.1626,16.0379,10.0
+Energa,1,Dunowo,Tymień,False,Tymień,nearest_to_group,3209012,54.2049,15.8528,10.0
+Energa,1,Dunowo,Ustronie Morskie,False,Ustronie Morskie,unique,3208072,54.2149,15.7544,10.0
+Energa,1,Dunowo,Wartkowo,False,Wartkowo,unique,3208033,53.9991,15.6797,10.0
+Energa,2,Świdwin,Barwice,False,Barwice,unique,3215023,53.7448,16.3555,15.0
+Energa,2,Świdwin,Grzmiąca,False,Grzmiąca,nearest_to_group,3215052,53.8353,16.4326,15.0
+Energa,2,Świdwin,Połczyn Zdrój,False,Połczyn Zdrój,unique,3216033,53.7667,16.0969,15.0
+Energa,2,Świdwin,Świdwin,False,Świdwin,unique,3216011,53.7747,15.7769,15.0
+Energa,3,Szczecinek,Czaplinek,False,Czaplinek,unique,3203013,53.5585,16.2333,0.0
+Energa,3,Szczecinek,Czarne,False,Czarne,unique,2203023,53.6836,16.9402,0.0
+Energa,3,Szczecinek,Drawsko Pomorskie,False,Drawsko Pomorskie,unique,3203023,53.5309,15.8102,0.0
+Energa,3,Szczecinek,Kalisz Pomorski,False,Kalisz Pomorski,unique,3203033,53.2986,15.9059,0.0
+Energa,3,Szczecinek,Kronospan,False,,unmatched,,,,0.0
+Energa,3,Szczecinek,Szczecinek Leśna,False,Szczecinek,unique,3215011,53.7055,16.699,0.0
+Energa,3,Szczecinek,Szczecinek Marcelin,False,Szczecinek,unique,3215011,53.7055,16.699,0.0
+Energa,3,Szczecinek,Silnowo,False,Silnowo,unique,3215043,53.6327,16.493,0.0
+Energa,3,Szczecinek,Żydowo Kierzkowo,False,Żydowo,nearest_to_group,3209063,54.0424,16.716,0.0
+Energa,3,Szczecinek,Złocieniec,False,Złocieniec,unique,3203063,53.5326,16.0105,0.0
+Energa,3,Szczecinek,Żydowo,False,Żydowo,nearest_to_group,3209063,54.0424,16.716,0.0
+Energa,4,Koszalin,Karwice,False,Karwice,nearest_to_group,3213042,54.3315,16.5617,20.0
+Energa,4,Koszalin,Koszalin Morska,False,Koszalin,unique,3261011,54.19,16.1825,20.0
+Energa,4,Koszalin,Koszalin Południe,False,Koszalin,unique,3261011,54.19,16.1825,20.0
+Energa,4,Koszalin,Koszalin Przemysłowa,False,Koszalin,unique,3261011,54.19,16.1825,20.0
+Energa,4,Koszalin,Koszalin Północ,False,Koszalin,unique,3261011,54.19,16.1825,20.0
+Energa,4,Koszalin,Koszalin Strefa,False,Koszalin,unique,3261011,54.19,16.1825,20.0
+Energa,4,Koszalin,Sianów,False,Sianów,unique,3209073,54.2254,16.2969,20.0
+Energa,4,Koszalin,Sławno,False,Sławno,unique,3213021,54.3587,16.6779,20.0
+Energa,4,Koszalin,Tychowo,False,Tychowo,unique,3201043,53.9286,16.2585,20.0
+Energa,5,Słupsk Wierzbięcino,Darłowo,False,Darłowo,unique,3213011,54.421,16.4105,15.0
+Energa,5,Słupsk Wierzbięcino,Kanin,False,Kanin,nearest_to_group,3213052,54.4645,16.5853,15.0
+Energa,5,Słupsk Wierzbięcino,Pieńkowo,False,Pieńkowo,unique,3213052,54.4839,16.6929,15.0
+Energa,5,Słupsk Wierzbięcino,Rowy,False,Rowy,nearest_to_group,2212102,54.6646,17.0518,15.0
+Energa,5,Słupsk Wierzbięcino,Słupsk Wierzbięcino,False,Słupsk,unique,2263011,54.467,17.0274,15.0
+Energa,5,Słupsk Wierzbięcino,Ustka,False,Ustka,unique,2212011,54.5805,16.862,15.0
+Energa,6,Słupsk Poznańska,Bytów,False,Bytów,unique,2201023,54.1698,17.4893,10.0
+Energa,6,Słupsk Poznańska,Dębnica Kaszubska,False,Dębnica Kaszubska,unique,2212032,54.3787,17.1606,10.0
+Energa,6,Słupsk Poznańska,Gałąźnia Mała,False,Gałąźnia Mała,unique,2201042,54.2887,17.3084,10.0
+Energa,6,Słupsk Poznańska,Kobylnica,False,Kobylnica,unique,2212063,54.4405,16.9984,10.0
+Energa,6,Słupsk Poznańska,Miastko,False,Miastko,unique,2201063,54.0002,16.9757,10.0
+Energa,6,Słupsk Poznańska,Obłęże,False,Obłęże,unique,2212053,54.2546,16.9387,10.0
+Energa,6,Słupsk Poznańska,Ostrowite,False,Ostrowite,nearest_to_group,2201052,54.0267,17.3889,10.0
+Energa,6,Słupsk Poznańska,Słupsk Grunwaldzka,False,Słupsk,unique,2263011,54.467,17.0274,10.0
+Energa,6,Słupsk Poznańska,Słupsk Hubalczyków,False,Słupsk,unique,2263011,54.467,17.0274,10.0
+Energa,6,Słupsk Poznańska,Słupsk Poznańska,False,Słupsk,unique,2263011,54.467,17.0274,10.0
+Energa,6,Słupsk Poznańska,Słupsk Szczecińska,False,Słupsk,unique,2263011,54.467,17.0274,10.0
+Energa,6,Słupsk Poznańska,Wieszyno,False,Wieszyno,unique,2212082,54.4577,17.1336,10.0
+Energa,6,Słupsk Poznańska,Zajączkowo,False,Zajączkowo,nearest_to_group,2212063,54.3955,17.0096,10.0
+Energa,7,Człuchów,Człuchów,False,Człuchów,unique,2203011,53.6672,17.3589,25.0
+Energa,7,Człuchów,Gwieździn,False,Gwieździn,unique,2203072,53.7364,17.1929,25.0
+Energa,7,Człuchów,Rychnowy,False,Rychnowy,nearest_to_group,2203032,53.6818,17.4297,25.0
+Energa,8,Lębork,Bożepole,True,,unmatched,,,,0.0
+Energa,8,Lębork,Darżyno,False,Darżyno,unique,2212072,54.4673,17.4683,0.0
+Energa,8,Lębork,Kaczkowo,False,Kaczkowo,nearest_to_group,2215082,54.6072,17.883,0.0
+Energa,8,Lębork,Lębork Krzywoustego,False,Lębork,unique,2208011,54.541,17.7497,0.0
+Energa,8,Lębork,Lębork Nowy Świat,False,Lębork,unique,2208011,54.541,17.7497,0.0
+Energa,9,Wicko,Jackowo,True,Jackowo,unmatched,,,,10.0
+Energa,9,Wicko,Szelf Wicko,False,,unmatched,,,,10.0
+Energa,9,Wicko,Wicko,False,Wicko,unmatched,,,,10.0
+Energa,9,Wicko,Wojciechowo,False,Wojciechowo,unmatched,,,,10.0
+Energa,10,Żarnowiec,Chwarzno,False,Chwarzno,nearest_to_group,2262011,54.5026,18.454,0.0
+Energa,10,Żarnowiec,Chylonia,False,Chylonia,unique,2262011,54.5441,18.4691,0.0
+Energa,10,Żarnowiec,Gnieżdżewo Łebcz,False,Gnieżdżewo,unique,2211072,54.7461,18.3791,0.0
+Energa,10,Żarnowiec,Gnieżdżewo Zdrada,False,Gnieżdżewo,unique,2211072,54.7461,18.3791,0.0
+Energa,10,Żarnowiec,Opalino,False,Opalino,unique,2215052,54.71,18.0967,0.0
+Energa,10,Żarnowiec,Reda,False,Reda,unique,2215011,54.6052,18.3473,0.0
+Energa,10,Żarnowiec,Rumia,False,Rumia,unique,2215021,54.5785,18.3978,0.0
+Energa,10,Żarnowiec,Władysławowo,False,Władysławowo,unique,2211043,54.7901,18.4087,0.0
+Energa,10,Żarnowiec,Wejherowo,False,Wejherowo,unique,2215031,54.6062,18.2333,0.0
+Energa,10,Żarnowiec,Żarnowiec,False,Żarnowiec,nearest_to_group,2211062,54.7874,18.0833,0.0
+Energa,11,Gdynia,Gdynia Stocznia,False,Gdynia,unique,2262011,54.5177,18.5388,10.0
+Energa,11,Gdynia,Grabówek,False,Grabówek,nearest_to_group,2262011,54.5268,18.5116,10.0
+Energa,11,Gdynia,Gdynia Południe,False,Gdynia,unique,2262011,54.5177,18.5388,10.0
+Energa,11,Gdynia,Gdynia Port,False,Gdynia,unique,2262011,54.5177,18.5388,10.0
+Energa,11,Gdynia,Kontenery,False,,unmatched,,,,10.0
+Energa,11,Gdynia,Kokoszki,True,Kokoszki,nearest_to_group,2261011,54.3519,18.5013,10.0
+Energa,11,Gdynia,Lotnisko,True,Lotnisko,unmatched,,,,10.0
+Energa,11,Gdynia,Oksywie,False,Oksywie,unique,2262011,54.5495,18.5396,10.0
+Energa,11,Gdynia,Redłowo,False,Redłowo,unique,2262011,54.4926,18.5468,10.0
+Energa,11,Gdynia,Sopot Kamienny Potok,True,Sopot,unique,2264011,54.4431,18.5614,10.0
+Energa,11,Gdynia,Tlenownia,False,,unmatched,,,,10.0
+Energa,11,Gdynia,Wielki Kack,False,Wielki Kack,unique,2262011,54.468,18.4934,10.0
+Energa,12,Oliwa,Oliwa,False,Oliwa,unique,2261011,54.408,18.5593,5.0
+Energa,12,Oliwa,Pomorska,False,,unmatched,,,,5.0
+Energa,12,Oliwa,Sopot,False,Sopot,unique,2264011,54.4431,18.5614,5.0
+Energa,12,Oliwa,Wysoka,False,Wysoka,unmatched,,,,5.0
+Energa,13,Gdańsk Błonia,Basen Górniczy,False,Basen Górniczy,unmatched,,,,20.0
+Energa,13,Gdańsk Błonia,Brętowo,False,Brętowo,unique,2261011,54.3702,18.5711,20.0
+Energa,13,Gdańsk Błonia,Cedry,False,,unmatched,,,,20.0
+Energa,13,Gdańsk Błonia,Czerwony Most,False,,unmatched,,,,20.0
+Energa,13,Gdańsk Błonia,Gdańsk Błonia,False,Gdańsk,unique,2261011,54.3519,18.6463,20.0
+Energa,13,Gdańsk Błonia,Gdańsk 2,False,Gdańsk,unique,2261011,54.3519,18.6463,20.0
+Energa,13,Gdańsk Błonia,Gdańsk 1 sekcja 1,False,Gdańsk,unique,2261011,54.3519,18.6463,20.0
+Energa,13,Gdańsk Błonia,Gdańsk Chełm,False,Gdańsk,unique,2261011,54.3519,18.6463,20.0
+Energa,13,Gdańsk Błonia,Górki Zachodnie,False,Górki Zachodnie,unique,2261011,54.3552,18.7704,20.0
+Energa,13,Gdańsk Błonia,Gdańsk Centrum,False,Gdańsk,unique,2261011,54.3519,18.6463,20.0
+Energa,13,Gdańsk Błonia,Kowale,False,Kowale,nearest_to_group,2261011,54.3137,18.5712,20.0
+Energa,13,Gdańsk Błonia,Leśniewo,False,Leśniewo,nearest_to_group,2211072,54.6943,18.2392,20.0
+Energa,13,Gdańsk Błonia,Maćkowy,False,Maćkowy,unique,2261011,54.3073,18.6078,20.0
+Energa,13,Gdańsk Błonia,Młode Miasto,False,,unmatched,,,,20.0
+Energa,13,Gdańsk Błonia,Motława,False,,unmatched,,,,20.0
+Energa,13,Gdańsk Błonia,Nowy Port,False,Nowy Port,nearest_to_group,2261011,54.4002,18.6705,20.0
+Energa,13,Gdańsk Błonia,Ostrów,False,Ostrów,nearest_to_group,2261011,54.3676,18.6549,20.0
+Energa,13,Gdańsk Błonia,Piecki,False,Piecki,nearest_to_group,2261011,54.3594,18.5833,20.0
+Energa,13,Gdańsk Błonia,Pleniewo,False,,unmatched,,,,20.0
+Energa,13,Gdańsk Błonia,Port Północny,False,Port Północny,unique,2261011,54.3992,18.6866,20.0
+Energa,13,Gdańsk Błonia,Przymorze,False,Przymorze,unique,2261011,54.4085,18.589,20.0
+Energa,13,Gdańsk Błonia,Rafineria,False,,unmatched,,,,20.0
+Energa,13,Gdańsk Błonia,Uniwersytet,False,,unmatched,,,,20.0
+Energa,13,Gdańsk Błonia,Zaspa,False,Zaspa,unique,2261011,54.392,18.6059,20.0
+Energa,14,Kościerzyna,Gdańsk 1 sekcja 2,False,Gdańsk,unique,2261011,54.3519,18.6463,5.0
+Energa,14,Kościerzyna,Kościerzyna,False,Kościerzyna,unique,2206011,54.1213,17.9805,5.0
+Energa,14,Kościerzyna,Kiełpino,False,Kiełpino,nearest_to_group,2205023,54.2909,18.2285,5.0
+Energa,14,Kościerzyna,Pruszcz Południe,False,Pruszcz,nearest_to_group,2204011,54.2615,18.6415,5.0
+Energa,14,Kościerzyna,Pruszcz,False,Pruszcz,nearest_to_group,2204011,54.2615,18.6415,5.0
+Energa,14,Kościerzyna,Rutki,False,Rutki,nearest_to_group,2205083,54.3311,18.3404,5.0
+Energa,14,Kościerzyna,Sierakowice,False,Sierakowice,unique,2205042,54.3456,17.8929,5.0
+Energa,14,Kościerzyna,Stężyca,False,Stężyca,nearest_to_group,2205062,54.2073,17.9517,5.0
+Energa,14,Kościerzyna,Straszyn,False,Straszyn,unique,2204042,54.2726,18.5822,5.0
+Energa,15,Pelplin,Bystra,False,Bystra,nearest_to_group,2204042,54.3052,18.76,10.0
+Energa,15,Pelplin,Czarna Woda,False,Czarna Woda,unique,2213013,53.8445,18.0999,10.0
+Energa,15,Pelplin,Czatkowy,False,Czatkowy,unique,2214062,54.1301,18.815,10.0
+Energa,15,Pelplin,Ciepłe,False,Ciepłe,nearest_to_group,2214023,53.8541,18.8411,10.0
+Energa,15,Pelplin,FW Pelplin,False,Pelplin,unique,2214043,53.9282,18.6977,10.0
+Energa,15,Pelplin,Karsin,False,Karsin,nearest_to_group,2206032,53.9021,17.9322,10.0
+Energa,15,Pelplin,Lignowy,False,,unmatched,,,,10.0
+Energa,15,Pelplin,Majewo,False,Majewo,nearest_to_group,2214032,53.7992,18.6763,10.0
+Energa,15,Pelplin,Malbork Południe,False,Malbork,unique,2209011,54.0356,19.0321,10.0
+Energa,15,Pelplin,Malbork Rakowiec,False,Malbork,unique,2209011,54.0356,19.0321,10.0
+Energa,15,Pelplin,Mątowy,False,,unmatched,,,,10.0
+Energa,15,Pelplin,Miłobądz,False,Miłobądz,nearest_to_group,2214062,54.1363,18.7207,10.0
+Energa,15,Pelplin,Pelplin,False,Pelplin,unique,2214043,53.9282,18.6977,10.0
+Energa,15,Pelplin,Polmo,False,,unmatched,,,,10.0
+Energa,15,Pelplin,Subkowy,False,Subkowy,unique,2214052,54.0024,18.7689,10.0
+Energa,15,Pelplin,Sztum,False,Sztum,unique,2216053,53.9209,19.0296,10.0
+Energa,15,Pelplin,Tczew,False,Tczew,unique,2214011,54.0881,18.7994,10.0
+Energa,16,Starogard,Skarszewy,False,Skarszewy,unique,2213093,54.0716,18.4398,0.0
+Energa,16,Starogard,Starogard,False,Starogard,unique,2213031,53.9641,18.5262,0.0
+Energa,16,Starogard,Swarożyn,False,Swarożyn,unique,2214062,54.0412,18.6631,0.0
+Energa,17,Elbląg,EC Elbląg,False,Elbląg,unique,2861011,54.1611,19.4042,0.0
+Energa,17,Elbląg,Elbląg Gronowo,False,Elbląg,unique,2861011,54.1611,19.4042,0.0
+Energa,17,Elbląg,Elbląg Północ,False,Elbląg,unique,2861011,54.1611,19.4042,0.0
+Energa,17,Elbląg,Modrzewina,False,Modrzewina,nearest_to_group,2861011,54.1948,19.4008,0.0
+Energa,17,Elbląg,Radomska,False,,unmatched,,,,0.0
+Energa,17,Elbląg,Elbląg Wschód,False,Elbląg,unique,2861011,54.1611,19.4042,0.0
+Energa,17,Elbląg,Elbląg Zachód,False,Elbląg,unique,2861011,54.1611,19.4042,0.0
+Energa,17,Elbląg,Kąty Rybackie,False,Kąty Rybackie,unique,2210052,54.3393,19.2298,0.0
+Energa,17,Elbląg,Nowy Dwór,False,Nowy Dwór,nearest_to_group,2804012,54.0626,19.5367,0.0
+Energa,17,Elbląg,Pogrodzie,False,Pogrodzie,unique,2804093,54.289,19.599,0.0
+Energa,17,Elbląg,Elbląg Zamech,False,Elbląg,unique,2861011,54.1611,19.4042,0.0
+Energa,18,Orneta,Braniewo,False,Braniewo,unique,2802011,54.3823,19.8217,5.0
+Energa,18,Orneta,Dobre Miasto,False,Dobre Miasto,unique,2814033,53.9893,20.3953,5.0
+Energa,18,Orneta,Orneta,False,Orneta,unique,2809053,54.1164,20.1311,5.0
+Energa,18,Orneta,Piotrowiec,False,Piotrowiec,unique,2802053,54.3037,20.0998,5.0
+Energa,19,Morąg,Miłakowo,False,Miłakowo,unique,2815063,54.0083,20.0695,10.0
+Energa,19,Morąg,Morąg,False,Morąg,unique,2815083,53.9152,19.9272,10.0
+Energa,19,Morąg,Pasłęk,False,Pasłęk,unique,2804073,54.0653,19.6587,10.0
+Energa,19,Morąg,Zalewo,False,Zalewo,unique,2807073,53.8462,19.6056,10.0
+Energa,20,Olsztyn,Bartoszyce,False,Bartoszyce,unique,2801011,54.251,20.8095,25.0
+Energa,20,Olsztyn,Biskupiec,False,Biskupiec,unique,2814023,53.8634,20.9563,25.0
+Energa,20,Olsztyn,Barczewo,False,Barczewo,unique,2814013,53.8302,20.6927,25.0
+Energa,20,Olsztyn,Górowo Iławeckie,False,Górowo Iławeckie,unique,2801021,54.2878,20.4909,25.0
+Energa,20,Olsztyn,Gutkowo,False,Gutkowo,nearest_to_group,2862011,53.8012,20.4103,25.0
+Energa,20,Olsztyn,Jaroty,False,Jaroty,nearest_to_group,2862011,53.7389,20.4954,25.0
+Energa,20,Olsztyn,Korpele,False,Korpele,unique,2817062,53.5671,20.9642,25.0
+Energa,20,Olsztyn,Korsze,False,Korsze,unique,2808043,54.1697,21.1391,25.0
+Energa,20,Olsztyn,Kętrzyn,False,Kętrzyn,unique,2808011,54.0766,21.3754,25.0
+Energa,20,Olsztyn,Lidzbark Warmiński,False,Lidzbark Warmiński,unique,2809011,54.1259,20.5829,25.0
+Energa,20,Olsztyn,Michelin,False,Michelin,unmatched,,,,25.0
+Energa,20,Olsztyn,Mrągowo,False,Mrągowo,unique,2810011,53.8769,21.304,25.0
+Energa,20,Olsztyn,Olsztyn Centrum,False,Olsztyn,unique,2862011,53.7765,20.4877,25.0
+Energa,20,Olsztyn,Olsztyn Ciepłownia,False,Olsztyn,unique,2862011,53.7765,20.4877,25.0
+Energa,20,Olsztyn,Olsztyn Mątki,False,Olsztyn,unique,2862011,53.7765,20.4877,25.0
+Energa,20,Olsztyn,Olsztyn 1,False,Olsztyn,unique,2862011,53.7765,20.4877,25.0
+Energa,20,Olsztyn,Olsztyn Południe,False,Olsztyn,unique,2862011,53.7765,20.4877,25.0
+Energa,20,Olsztyn,Olsztyn Północ,False,Olsztyn,unique,2862011,53.7765,20.4877,25.0
+Energa,20,Olsztyn,Olsztyn Wschód,False,Olsztyn,unique,2862011,53.7765,20.4877,25.0
+Energa,20,Olsztyn,Olsztyn Zachód,False,Olsztyn,unique,2862011,53.7765,20.4877,25.0
+Energa,20,Olsztyn,Pleśno,False,Pleśno,nearest_to_group,2801043,54.1108,21.0568,25.0
+Energa,20,Olsztyn,Reszel,False,Reszel,unique,2808053,54.0504,21.1455,25.0
+Energa,20,Olsztyn,Różyna,False,Różyna,unique,2801063,54.2232,21.002,25.0
+Energa,20,Olsztyn,Szczytno,False,Szczytno,unique,2817011,53.5635,20.995,25.0
+Energa,20,Olsztyn,Wielbark,False,Wielbark,unique,2817083,53.3982,20.9458,25.0
+Energa,20,Olsztyn,OZOS,False,,unmatched,,,,25.0
+Energa,21,Ostróda,Gietrzwałd,False,Gietrzwałd,unique,2814052,53.7472,20.2356,0.0
+Energa,21,Ostróda,Ostróda,True,Ostróda,unique,2815011,53.6993,19.9607,0.0
+Energa,21,Ostróda,Ostróda Wschód,False,Ostróda,unique,2815011,53.6993,19.9607,0.0
+Energa,22,Iława,Fitowo,True,Fitowo,unique,2812022,53.502,19.3561,0.0
+Energa,22,Iława,Iława,False,Iława,unique,2807011,53.5902,19.5698,0.0
+Energa,22,Iława,Iława Wschód,False,Iława,unique,2807011,53.5902,19.5698,0.0
+Energa,22,Iława,Lubawa,False,Lubawa,unique,2807021,53.5027,19.7498,0.0
+Energa,22,Iława,Nowe Miasto,True,,unmatched,,,,0.0
+Energa,22,Iława,Podlasek,True,Podlasek,unique,2812022,53.5077,19.2618,0.0
+Energa,22,Iława,Ząbrowo,False,Ząbrowo,nearest_to_group,2807032,53.6362,19.4572,0.0
+Energa,23,Susz,Kisielice,True,Kisielice,unique,2807043,53.6086,19.2637,0.0
+Energa,23,Susz,Kwidzyn Celuloza,False,Kwidzyn,unique,2207011,53.735,18.9357,0.0
+Energa,23,Susz,Kwidzyn Północ,False,Kwidzyn,unique,2207011,53.735,18.9357,0.0
+Energa,23,Susz,Łęgowo,True,Łęgowo,nearest_to_group,2807043,53.6352,19.2815,0.0
+Energa,23,Susz,Mikołajki Pomorskie,False,Mikołajki Pomorskie,unique,2216022,53.852,19.1667,0.0
+Energa,23,Susz,Susz,False,Susz,unique,2807063,53.7189,19.3365,0.0
+Energa,25,Nidzica,Nidzica,False,Nidzica,unique,2811043,53.3616,20.426,15.0
+Energa,25,Nidzica,Olsztynek,False,Olsztynek,unique,2814093,53.5836,20.2849,15.0
+Energa,25,Nidzica,Tomaszkowo,False,Tomaszkowo,unique,2814112,53.7177,20.4103,15.0
+Energa,26,Grudziądz,Chełmno,False,Chełmno,unique,0404011,53.3508,18.4296,25.0
+Energa,26,Grudziądz,Grudziądz Łąkowa,False,Grudziądz,unique,0462011,53.4877,18.7561,25.0
+Energa,26,Grudziądz,Grudziądz Śródmieście,False,Grudziądz,unique,0462011,53.4877,18.7561,25.0
+Energa,26,Grudziądz,Grudziądz Węgrowo,False,Grudziądz,unique,0462011,53.4877,18.7561,25.0
+Energa,26,Grudziądz,Łasin,False,Łasin,unique,0406033,53.5179,19.0883,25.0
+Energa,26,Grudziądz,Lisewo,False,Lisewo,nearest_to_group,0404042,53.2955,18.6875,25.0
+Energa,26,Grudziądz,Mniszek,False,Mniszek,nearest_to_group,0462011,53.4286,18.7307,25.0
+Energa,26,Grudziądz,Mazanki,False,Mazanki,nearest_to_group,0406043,53.3559,18.9644,25.0
+Energa,26,Grudziądz,PERN,False,,unmatched,,,,25.0
+Energa,26,Grudziądz,Radzyń,False,Radzyń,unique,0406043,53.3851,18.937,25.0
+Energa,26,Grudziądz,Rządz,False,Rządz,unique,0462011,53.4551,18.7177,25.0
+Energa,26,Grudziądz,Grudziądz Strzemięcin,False,Grudziądz,unique,0462011,53.4877,18.7561,25.0
+Energa,26,Grudziądz,Świerkocin,False,Świerkocin,nearest_to_group,0406012,53.523,18.8111,25.0
+Energa,27,Brodnica,Brodnica Podgórz,False,Brodnica,unique,0402011,53.2565,19.4032,0.0
+Energa,27,Brodnica,Brodnica Grunwald,False,Brodnica,unique,0402011,53.2565,19.4032,0.0
+Energa,27,Brodnica,Jabłonowo,False,Jabłonowo,unique,0402073,53.3878,19.1536,0.0
+Energa,27,Brodnica,Lidzbark Welski,True,Lidzbark,nearest_to_group,2803043,53.2609,19.8226,0.0
+Energa,27,Brodnica,Puszcza Miejska,False,Puszcza Miejska,unique,0412042,53.0137,19.5009,0.0
+Energa,27,Brodnica,Rypin,False,Rypin,unique,0412011,53.066,19.4141,0.0
+Energa,28,Wąbrzeźno,Golub Dobrzyń,False,Golub Dobrzyń,unique,0405011,53.1087,19.0538,0.0
+Energa,28,Wąbrzeźno,Kowalewo,False,Kowalewo,unique,0405043,53.1547,18.8978,0.0
+Energa,28,Wąbrzeźno,Lipno,False,Lipno,unique,0408011,52.846,19.182,0.0
+Energa,28,Wąbrzeźno,Wąbrzeźno,False,Wąbrzeźno,unique,0417011,53.2807,18.9465,0.0
+Energa,29,Toruń,Aleksandrów Kujawski,False,Aleksandrów Kujawski,unique,0401011,52.8766,18.6934,5.0
+Energa,29,Toruń,Chełmża,False,Chełmża,unique,0415011,53.186,18.6106,5.0
+Energa,29,Toruń,Ciechocinek,False,Ciechocinek,unique,0401021,52.8824,18.7902,5.0
+Energa,29,Toruń,Drwęca,False,Drwęca,unmatched,,,,5.0
+Energa,29,Toruń,EC Grębocin,False,Grębocin,nearest_to_group,0415042,53.0576,18.718,5.0
+Energa,29,Toruń,Kawęczyn,False,Kawęczyn,nearest_to_group,0415072,52.984,18.8667,5.0
+Energa,29,Toruń,Lubicz,False,Lubicz,unmatched,,,,5.0
+Energa,29,Toruń,Łysomice,False,Łysomice,nearest_to_group,0415062,53.0864,18.6198,5.0
+Energa,29,Toruń,Przysiek,False,Przysiek,nearest_to_group,0415092,53.0346,18.4959,5.0
+Energa,29,Toruń,Rubinkowo,False,Rubinkowo,unique,0463011,53.0274,18.6641,5.0
+Energa,29,Toruń,Toruń Elana,False,Toruń,unique,0463011,53.0155,18.6193,5.0
+Energa,29,Toruń,Bielawy,False,Bielawy,nearest_to_group,0463011,53.0388,18.7007,5.0
+Energa,29,Toruń,Toruń Północ,False,Toruń,unique,0463011,53.0155,18.6193,5.0
+Energa,29,Toruń,Toruń Wschód,False,Toruń,unique,0463011,53.0155,18.6193,5.0
+Energa,29,Toruń,Toruń Zachód,False,Toruń,unique,0463011,53.0155,18.6193,5.0
+Energa,29,Toruń,Toruń Południe,False,Toruń,unique,0463011,53.0155,18.6193,5.0
+Energa,29,Toruń,Toruń Podgórz,False,Toruń,unique,0463011,53.0155,18.6193,5.0
+Energa,29,Toruń,Toruń Śródmieście,False,Toruń,unique,0463011,53.0155,18.6193,5.0
+Energa,29,Toruń,Unisław,False,Unisław,nearest_to_group,0404072,53.2099,18.3824,5.0
+Energa,30,Włocławek,Drumet,False,,unmatched,,,,0.0
+Energa,30,Włocławek,Kalinowo,False,Kalinowo,unmatched,,,,0.0
+Energa,30,Włocławek,Lubień,False,Lubień,unique,0418113,52.4047,19.1666,0.0
+Energa,30,Włocławek,Lubraniec,False,Lubraniec,unique,0418123,52.5427,18.8348,0.0
+Energa,30,Włocławek,Machnacz,False,Machnacz,unique,0418043,52.6486,18.966,0.0
+Energa,30,Włocławek,Włocławek Azoty,False,Włocławek,unique,0464011,52.6549,19.0655,0.0
+Energa,30,Włocławek,Włocławek Południe,False,Włocławek,unique,0464011,52.6549,19.0655,0.0
+Energa,30,Włocławek,Włocławek Wschód,False,Włocławek,unique,0464011,52.6549,19.0655,0.0
+Energa,30,Włocławek,Włocławek Zachód,False,Włocławek,unique,0464011,52.6549,19.0655,0.0
+Energa,30,Włocławek,Włocławek Zawiśle,False,Włocławek,unique,0464011,52.6549,19.0655,0.0
+Energa,31,Działdowo,Działdowo,False,Działdowo,unique,2803011,53.2366,20.1716,5.0
+Energa,31,Działdowo,Skurpie,False,Skurpie,unique,2803052,53.2719,20.0996,5.0
+Energa,31,Działdowo,Tuczki,False,Tuczki,unique,2803062,53.3533,19.9639,5.0
+Energa,31,Działdowo,Zakrzewo,False,Zakrzewo,nearest_to_group,2803022,53.1878,20.152,5.0
+Energa,31,Działdowo,Żuromin,False,Żuromin,unique,1437063,53.0658,19.9098,5.0
+Energa,32,Mława,Grudusk,False,Grudusk,unique,1402052,53.0588,20.6248,5.0
+Energa,32,Mława,Miączyn,False,Miączyn,unique,1420043,52.4157,20.4376,5.0
+Energa,32,Mława,Mława,False,Mława,unique,1413011,53.1123,20.3837,5.0
+Energa,32,Mława,Olechinek,False,,unmatched,,,,5.0
+Energa,32,Mława,Szydłowo,False,Szydłowo,nearest_to_group,1413082,53.0808,20.4467,5.0
+Energa,32,Mława,PT Iłowo,False,Iłowo,unmatched,,,,5.0
+Energa,32,Mława,PT Wyszyny,False,Wyszyny,unmatched,,,,5.0
+Energa,32,Mława,FW Szydłowo,False,Szydłowo,nearest_to_group,1413082,53.0808,20.4467,5.0
+Energa,32,Mława,Windyki,False,Windyki,nearest_to_group,1413092,53.1486,20.4722,5.0
+Energa,33,Ciechanów,Chrzanówek,False,Chrzanówek,unique,1402072,52.878,20.6631,10.0
+Energa,33,Ciechanów,Ciechanów,False,Ciechanów,unique,1402011,52.8823,20.6096,10.0
+Energa,33,Ciechanów,Ciechanów Przemysłowa,False,Ciechanów,unique,1402011,52.8823,20.6096,10.0
+Energa,33,Ciechanów,Drobin,False,Drobin,unique,1419053,52.7382,19.9887,10.0
+Energa,33,Ciechanów,Glinojeck,False,Glinojeck,unique,1402033,52.8194,20.2913,10.0
+Energa,33,Ciechanów,Nasielsk,False,Nasielsk,unique,1414043,52.5901,20.8047,10.0
+Energa,33,Ciechanów,Niechodzin,False,Niechodzin,nearest_to_group,1402022,52.8485,20.5834,10.0
+Energa,33,Ciechanów,Pułtusk,False,Pułtusk,unique,1424043,52.704,21.0872,10.0
+Energa,33,Ciechanów,PT Gołotczyzna,False,Gołotczyzna,unique,1402092,52.789,20.6906,10.0
+Energa,33,Ciechanów,PT Nasielsk,False,Nasielsk,unique,1414043,52.5901,20.8047,10.0
+Energa,33,Ciechanów,Raciąż,False,Raciąż,unique,1420021,52.7815,20.1177,10.0
+Energa,34,Sierpc,Bojanowo,False,Bojanowo,unmatched,,,,15.0
+Energa,34,Sierpc,Sierpc,False,Sierpc,unmatched,,,,15.0
+Energa,35,Płock,Gąbin,False,Gąbin,unique,1419063,52.399,19.7328,30.0
+Energa,35,Płock,Gulczewo,False,Gulczewo,unmatched,,,,30.0
+Energa,35,Płock,Maszewo,False,Maszewo,unmatched,,,,30.0
+Energa,35,Płock,Michałówek,False,Michałówek,nearest_to_group,1462011,52.4914,19.6683,30.0
+Energa,35,Płock,MZRiP 1,False,,unmatched,,,,30.0
+Energa,35,Płock,MZRiP 2,False,,unmatched,,,,30.0
+Energa,35,Płock,MZRiP 3,False,,unmatched,,,,30.0
+Energa,35,Płock,Plebanka,False,Plebanka,nearest_to_group,1419063,52.4129,19.7794,30.0
+Energa,35,Płock,Podolszyce,False,Podolszyce,unique,1462011,52.5328,19.7464,30.0
+Energa,35,Płock,Płock Przemysłowa,False,Płock,unique,1462011,52.5463,19.6866,30.0
+Energa,35,Płock,Płock Góry,False,Płock,unique,1462011,52.5463,19.6866,30.0
+Energa,35,Płock,Płock,False,Płock,unique,1462011,52.5463,19.6866,30.0
+Energa,35,Płock,FMŻ,False,,unmatched,,,,30.0
+Energa,35,Płock,Płońsk Bydgoska,False,Płońsk,unique,1420011,52.6224,20.3702,30.0
+Energa,35,Płock,Płońsk,False,Płońsk,unique,1420011,52.6224,20.3702,30.0
+Energa,35,Płock,Radziwie,False,Radziwie,nearest_to_group,1462011,52.5272,19.6806,30.0
+Energa,35,Płock,Staroźreby,False,Staroźreby,unique,1419143,52.6322,19.9884,30.0
+Energa,35,Płock,Szkarada,False,Szkarada,unique,1404043,52.3237,19.8993,30.0
+Energa,35,Płock,Wyszogród,False,Wyszogród,unique,1419153,52.3899,20.1907,30.0
+Energa,36,Kutno 1,Gostynin,False,Gostynin,unique,1404011,52.4292,19.4619,50.0
+Energa,36,Kutno 1,Kutno sekcja 1,False,Kutno,unique,1002011,52.2333,19.3538,50.0
+Energa,36,Kutno 1,Majdany,False,Majdany,nearest_to_group,1002011,52.2341,19.3264,50.0
+Energa,36,Kutno 1,Piątek,False,Piątek,unique,1004063,52.0688,19.4797,50.0
+Energa,36,Kutno 1,Sklęczki sekcja 2,False,Sklęczki,unique,1002011,52.2127,19.4233,50.0
+Energa,36,Kutno 1,Stara Wieś sekcja 2,False,Stara Wieś,nearest_to_group,1002062,52.2284,19.4051,50.0
+Energa,36,Kutno 1,Żychlin,False,Żychlin,unique,1002113,52.244,19.626,50.0
+Energa,36,Kutno 1,Kutno II Kotliska,False,Kutno,unique,1002011,52.2333,19.3538,50.0
+Energa,37,Kutno 2,Krośniewice,False,Krośniewice,unique,1002043,52.2559,19.1707,35.0
+Energa,37,Kutno 2,Kutno sekcja 2,False,Kutno,unique,1002011,52.2333,19.3538,35.0
+Energa,37,Kutno 2,Sklęczki sekcja 1,False,Sklęczki,unique,1002011,52.2127,19.4233,35.0
+Energa,37,Kutno 2,Stara Wieś sekcja 1,False,Stara Wieś,nearest_to_group,1002011,52.2261,19.3995,35.0
+Energa,38,Łęczyca,Daszyna,False,Daszyna,unique,1004022,52.1548,19.1817,110.0
+Energa,38,Łęczyca,Janiszew,True,Janiszew,nearest_to_group,3027022,52.0877,18.6358,110.0
+Energa,38,Łęczyca,Kraski,True,Kraski,unique,1004072,52.0462,18.8942,110.0
+Energa,38,Łęczyca,Łęczyca,False,Łęczyca,unique,1004011,52.0594,19.1986,110.0
+Energa,38,Łęczyca,PT Kraski,False,Kraski,unique,1004072,52.0462,18.8942,110.0
+Energa,39,Kłodawa,Barłogi,False,Barłogi,nearest_to_group,3009052,52.2194,18.7663,45.0
+Energa,39,Kłodawa,Kłodawa,False,Kłodawa,unique,3009063,52.2543,18.9135,45.0
+Energa,39,Kłodawa,Koło Ruchenna,False,Koło,unique,3009011,52.2052,18.6351,45.0
+Energa,39,Kłodawa,Korund,False,,unmatched,,,,45.0
+Energa,39,Kłodawa,Kopalnia Soli Kłodawa,False,,unmatched,,,,45.0
+Energa,39,Kłodawa,Koło Wschód,False,Koło,unique,3009011,52.2052,18.6351,45.0
+Energa,40,Pątnów,Anielewo,False,Anielewo,nearest_to_group,3010032,52.3331,18.0878,35.0
+Energa,40,Pątnów,Jóźwin,False,Jóźwin,unique,3010032,52.335,18.2248,35.0
+Energa,40,Pątnów,Kleczew,False,Kleczew,unique,3010043,52.3709,18.173,35.0
+Energa,40,Pątnów,Powidz,False,Powidz,nearest_to_group,3023052,52.4127,17.9146,35.0
+Energa,40,Pątnów,Pątnów,False,Pątnów,nearest_to_group,3062011,52.3072,18.2591,35.0
+Energa,40,Pątnów,Piotrków Kujawski,True,Piotrków Kujawski,unique,0411053,52.5503,18.4958,35.0
+Energa,40,Pątnów,Radziejów,True,Radziejów,unique,0411011,52.6244,18.5281,35.0
+Energa,40,Pątnów,Walcownia,False,,unmatched,,,,35.0
+Energa,40,Pątnów,Witkowo,False,Witkowo,unique,3003103,52.4405,17.7723,35.0
+Energa,40,Pątnów,FW Jóźwin,False,Jóźwin,unique,3010032,52.335,18.2248,35.0
+Energa,40,Pątnów,Jóźwin II,False,Jóźwin,unique,3010032,52.335,18.2248,35.0
+Energa,40,Pątnów,FW Radziejów,True,Radziejów,unique,0411011,52.6244,18.5281,35.0
+Energa,41,Ślesin,Babiak,False,Babiak,nearest_to_group,3009022,52.3448,18.665,0.0
+Energa,41,Ślesin,Lubstów,False,Lubstów,unique,3010103,52.344,18.4773,0.0
+Energa,41,Ślesin,Ślesin,False,Ślesin,unique,3010123,52.3704,18.3064,0.0
+Energa,42,Konin,Cienin,False,Cienin,unmatched,,,,70.0
+Energa,42,Konin,Huta Aluminium,False,Huta,nearest_to_group,3017033,51.5614,17.7269,70.0
+Energa,42,Konin,Ignacewo,False,Ignacewo,nearest_to_group,3010123,52.3893,18.4183,70.0
+Energa,42,Konin,Konin,False,Konin,unique,3062011,52.2295,18.245,70.0
+Energa,42,Konin,Konin Nowy Dwór,False,Konin,unique,3062011,52.2295,18.245,70.0
+Energa,42,Konin,Krągola,False,Krągola,unique,3010112,52.1525,18.2514,70.0
+Energa,42,Konin,Konin Niesłusz,False,Konin,unique,3062011,52.2295,18.245,70.0
+Energa,42,Konin,Konin Południe,False,Konin,unique,3062011,52.2295,18.245,70.0
+Energa,42,Konin,Rychwał,False,Rychwał,unique,3010073,52.0698,18.1663,70.0
+Energa,42,Konin,Słupca,False,Słupca,unique,3023011,52.2899,17.8733,70.0
+Energa,42,Konin,Sompolno,False,Sompolno,unique,3010103,52.3887,18.5029,70.0
+Energa,42,Konin,Zagorów,False,,unmatched,,,,70.0
+Energa,44,Adamów,Adamów,False,Adamów,nearest_to_group,3010062,52.154,18.3631,55.0
+Energa,44,Adamów,Adamów Kopalnia,False,Adamów,nearest_to_group,3010062,52.154,18.3631,55.0
+Energa,44,Adamów,Ceków,False,Ceków,unique,3007032,51.8963,18.2992,55.0
+Energa,44,Adamów,Turek Zdrojki,False,Turek,unique,3027011,52.0155,18.5016,55.0
+Energa,44,Adamów,Żuki,False,Żuki,nearest_to_group,3027082,52.0011,18.5445,55.0
+Energa,44,Adamów,Wytwórnia Gazów,False,,unmatched,,,,55.0
+Energa,45,Kalisz Północ,Kalisz Centrum,False,Kalisz,nearest_to_group,3061011,51.7608,18.0868,65.0
+Energa,45,Kalisz Północ,Kalisz Dobrzec,False,Kalisz,nearest_to_group,3061011,51.7608,18.0868,65.0
+Energa,45,Kalisz Północ,Kalisz Piwonice,False,Kalisz,nearest_to_group,3061011,51.7608,18.0868,65.0
+Energa,45,Kalisz Północ,Kalisz Północ,False,Kalisz,nearest_to_group,3061011,51.7608,18.0868,65.0
+Energa,45,Kalisz Północ,Kalisz Zachód,False,Kalisz,nearest_to_group,3061011,51.7608,18.0868,65.0
+Energa,45,Kalisz Północ,Skalmierzyce,False,Skalmierzyce,unique,3017023,51.7025,17.9774,65.0
+Energa,45,Kalisz Północ,Stawiszyn,False,Stawiszyn,unique,3007093,51.9177,18.1117,65.0
+Energa,45,Kalisz Północ,Zbiersk,False,Zbiersk,unique,3007093,51.955,18.116,65.0
+Energa,46,Krotoszyn,Koźmin,False,Koźmin,unique,3012033,51.8272,17.4529,30.0
+Energa,46,Krotoszyn,Krotoszyn Południe,False,Krotoszyn,unique,3012043,51.6977,17.4344,30.0
+Energa,46,Krotoszyn,Krotoszyn Mahle,False,Krotoszyn,unique,3012043,51.6977,17.4344,30.0
+Energa,46,Krotoszyn,Krotoszyn Północ,False,Krotoszyn,unique,3012043,51.6977,17.4344,30.0
+Energa,47,Dobrzyca,Dobrzyca,False,Dobrzyca,unique,3020033,51.8634,17.6011,70.0
+Energa,47,Dobrzyca,Kotlin,False,Kotlin,unique,3006032,51.9196,17.6446,70.0
+Energa,48,Jarocin,Gizałki,False,Gizałki,unique,3020042,52.0446,17.7659,65.0
+Energa,48,Jarocin,Jarocin Południe,False,Jarocin,unique,3006023,51.9724,17.5016,65.0
+Energa,48,Jarocin,Jarocin Wschód,False,Jarocin,unique,3006023,51.9724,17.5016,65.0
+Energa,48,Jarocin,Ludwinów,False,Ludwinów,nearest_to_group,3006043,52.0422,17.6259,65.0
+Energa,50,Ostrów,Grabów,False,Grabów,nearest_to_group,3018033,51.5083,18.1145,105.0
+Energa,50,Ostrów,Ociąż,False,Ociąż,unique,3017023,51.7048,17.9315,105.0
+Energa,50,Ostrów,Odolanów,False,Odolanów,unique,3017033,51.5745,17.6736,105.0
+Energa,50,Ostrów,Ostrów Południe,False,Ostrów,nearest_to_group,3017011,51.6498,17.8175,105.0
+Energa,50,Ostrów,Ostrów Północ,False,Ostrów,nearest_to_group,3017011,51.6498,17.8175,105.0
+Energa,50,Ostrów,Ostrów,False,Ostrów,nearest_to_group,3017011,51.6498,17.8175,105.0
+Energa,50,Ostrów,Ostrów Wschód,False,Ostrów,nearest_to_group,3017011,51.6498,17.8175,105.0
+Energa,50,Ostrów,Ostrów Zachód,False,Ostrów,nearest_to_group,3017011,51.6498,17.8175,105.0
+Energa,50,Ostrów,Pleszew,False,Pleszew,unique,3020063,51.8963,17.7857,105.0
+Energa,50,Ostrów,Sośnie,False,Sośnie,unique,3017082,51.4726,17.6237,105.0
+Energa,51,Wieruszów,Kępno Wschód,False,Kępno,unique,3008033,51.2791,17.9835,105.0
+Energa,51,Wieruszów,Wieruszów,False,Wieruszów,unique,1018073,51.295,18.155,105.0
+Energa,51,Wieruszów,Kępno,False,Kępno,unique,3008033,51.2791,17.9835,105.0
+Energa,51,Wieruszów,Ostrzeszów,False,Ostrzeszów,unique,3018073,51.4265,17.9331,105.0
+Energa,51,Wieruszów,Syców,False,Syców,unique,0214073,51.31,17.7236,105.0
