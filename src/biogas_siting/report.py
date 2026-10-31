@@ -211,9 +211,10 @@ def fig_grid(groups: pd.DataFrame, path: Path) -> None:
     ymax = g["potential_mwe"].max() * 1.15
     ax.plot([0, ymax], [0, ymax], color="#c3c2b7", lw=1, ls="--", zorder=1)
     ax.text(ymax * 0.5 + 1.5, ymax * 0.47, "potential = free capacity", color=INK2, fontsize=7.5, ha="left")
+    box = {"boxstyle": "round,pad=0.1", "fc": "white", "ec": "none", "alpha": 0.85}  # the dashed line crossed a name
     for r in g.head(4).itertuples():
         ax.annotate(r.group_name, (r.available_mw, r.potential_mwe), xytext=(6, 2), textcoords="offset points",
-                    fontsize=7.5, color=INK2)
+                    fontsize=7.5, color=INK2, bbox=box, zorder=4)
     ax.set_ylim(0, ymax)
     ax.set_xlim(-5, g["available_mw"].max() * 1.05)
     ax.set_xlabel("free connection capacity of the node group in 2026, MW", fontsize=9, color=INK2)
