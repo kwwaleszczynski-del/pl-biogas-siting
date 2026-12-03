@@ -32,7 +32,7 @@ poultry_manure_dm,0.5,0.3,0.7,fraction,plants,Dry matter of poultry manure,"Eina
 poultry_manure_vs_dm,0.7,0.7,0.7,fraction,plants,VS per DM of poultry manure,Einarsson & Persson 2017 Table 3
 ch4_lhv_kwh,9.97,9.97,9.97,kWh/m3,energy,Lower heating value of methane (35.9 MJ/Nm3),Physical constant
 eta_el,0.4,0.36,0.42,fraction,energy,Electrical efficiency of the gas engine,"Derived from KOWR 2025: 1,081 GWh from 482.5 million m3 of biogas = 0.41 at 55 % methane"
-full_load_hours,8000,7000,8500,h/a,energy,Full-load hours of a new plant,"Assumption (design value); the 2025 fleet average was about 5,800 h (KOWR production / registered capacity)"
+full_load_hours,8000,7000,8500,h/a,energy,Full-load hours of a new plant,"Assumption (design value); the 2025 fleet ran about 5,900 h (KOWR 2025 production over the capacity entered in the register by 31.12.2025), at which the same methane supports 35 % more MWe"
 radius_km,15,10,20,km,siting,Substrate collection radius around a site,"Einarsson & Persson 2017 Table 4 (15 km base)"
 dso_max_km,10,5,20,km,siting,Distance to a DSO node within which a medium-voltage connection is counted as workable,Assumption
 dso_min_mw,1.0,1.0,1.0,MW,siting,Available capacity of the node group that counts as a firm connection,Assumption (one reference plant)

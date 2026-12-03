@@ -6,7 +6,8 @@ import pytest
 from biogas_siting import prg, prng
 
 GML = """<?xml version="1.0" encoding="UTF-8"?>
-<gml:FeatureCollection xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:prg="urn:gugik:specyfikacje:gmlas:PanstowyRejestrGranic:1.0">
+<gml:FeatureCollection xmlns:gml="http://www.opengis.net/gml/3.2"
+ xmlns:prg="urn:gugik:specyfikacje:gmlas:PanstowyRejestrGranic:1.0">
 {members}
 </gml:FeatureCollection>"""
 MEMBER = """<gml:featureMember><prg:A03_Granice_gmin gml:id="{teryt}">

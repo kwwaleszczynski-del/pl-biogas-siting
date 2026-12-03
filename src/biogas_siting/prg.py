@@ -7,8 +7,8 @@ with delta-encoded coordinates. The full-resolution data stay in data/.
 
 from __future__ import annotations
 
-import zipfile
 import xml.etree.ElementTree as ET
+import zipfile
 from pathlib import Path
 
 import numpy as np

@@ -107,7 +107,8 @@ ul.lim { color: var(--ink-2); max-width: 980px; padding-left: 20px; }
       <label><input type="checkbox" id="ovPipes" checked> <span class="line"></span> Gas pipelines (OSM)</label>
       <p class="note" id="nodeNote"></p>
       <p class="note">Click a hexagon, plant or node for details. Open DSO data exist only for the PGE and Energa
-        areas; grey hexagons in the access layer are outside them, not without a grid.</p>
+        areas; grey hexagons in the access layer are more than 15 km from any geocoded PGE or Energa station, mostly in
+        the Enea, Tauron and Stoen areas: no open data, not no grid.</p>
     </div>
   </div>
 
@@ -145,9 +146,9 @@ ul.lim { color: var(--ink-2); max-width: 980px; padding-left: 20px; }
 
   // ---- tiles
   const tiles = [
-    ["Potential, manure + straw", fmt(M.total_mm3, 0) + " Mm³ CH₄/a", fmt(M.total_pj, 0) + " PJ/a, about " + fmt(M.total_mwe, 0) + " MWe at " + fmt(M.full_load_hours, 0) + " h"],
-    ["Manure already digested", fmt(M.plant_share_pct, 1) + " %", "of the manure potential: " + fmt(M.plant_manure_mm3, 0) + " Mm³ CH₄ in 2025 (KOWR) by " + M.n_plants + " installations with " + fmt(M.plant_mwe, 0) + " MWe"],
-    ["Fits published DSO capacity", fmt(M.connectable_mwe, 0) + " MWe", "of " + fmt(M.covered_mwe, 0) + " MWe potential within reach of PGE and Energa nodes (" + fmt(M.available_mw, 0) + " MW free for all generation)"],
+    ["Potential, manure + straw", fmt(M.total_mm3, 0) + " Mm³ CH₄/a", fmt(M.total_pj, 0) + " PJ/a; Mm³: manure " + fmt(M.manure_mm3, 0) + ", bedding straw in solid manure " + fmt(M.bedding_mm3, 0) + ", field straw " + fmt(M.field_straw_mm3, 0) + ". About " + fmt(M.total_mwe, 0) + " MWe at " + fmt(M.full_load_hours, 0) + " h (2025 fleet: about " + fmt(Math.round(M.fleet_hours / 100) * 100, 0) + " h)"],
+    ["Manure already digested", fmt(M.plant_share_pct, 1) + " %", "of the manure potential with its bedding straw (" + fmt(M.plant_share_excreta_pct, 1) + " % of the excreta alone): " + fmt(M.plant_manure_mm3, 0) + " Mm³ CH₄ in 2025 (KOWR) by " + M.n_plants + " installations with " + fmt(M.plant_mwe, 0) + " MWe"],
+    ["Fits published DSO capacity", fmt(M.connectable_mwe, 0) + " MWe", "of " + fmt(M.covered_mwe, 0) + " MWe potential within " + M.reach_km + " km of a geocoded PGE or Energa station (" + fmt(M.available_mw, 0) + " MW free for all generation)"],
     ["Near a mapped gas pipeline", fmt(M.gas_share_pct, 0) + " %", "of the remaining methane within " + M.radius_km + " + " + M.gas_max_km + " km of an OSM pipeline (" + fmt(M.pipeline_km, 0) + " km mapped)"],
   ];
   document.getElementById("tiles").innerHTML = tiles.map(t => `<div class="tile"><div class="k">${t[0]}</div><div class="v">${t[1]}</div><div class="s">${t[2]}</div></div>`).join("");
@@ -193,7 +194,7 @@ ul.lim { color: var(--ink-2); max-width: 980px; padding-left: 20px; }
   if (GM.length) LAYERS.gmina = {label: "Gmina's own potential per km² (census, no catchment)", get: i => GM[i].dens,
     breaks: niceBreaks(GM.map(g => g.dens), 7), unit: " m³/km²", gmina: true};
   const POWER = [[1, "--good", "node with ≥ 1 MW free within " + M.dso_max_km + " km"], [0.5, "--warn", "node within " + M.dso_max_km + " km, group has < 1 MW free"],
-                 [0, "--crit", "no node within " + M.dso_max_km + " km"], [null, "--nodata", "no open DSO data (Enea, Tauron, Stoen areas)"]];
+                 [0, "--crit", "no node within " + M.dso_max_km + " km"], [null, "--nodata", "more than 15 km from any geocoded PGE or Energa station (mostly Enea, Tauron, Stoen areas)"]];
   let current = "score";
   const choice = document.getElementById("layerChoice");
   choice.innerHTML = Object.entries(LAYERS).map(([k, l]) => `<label><input type="radio" name="lyr" value="${k}" ${k === current ? "checked" : ""}> ${l.label}</label>`).join("");
@@ -231,7 +232,7 @@ ul.lim { color: var(--ink-2); max-width: 980px; padding-left: 20px; }
       L.popup().setLatLng(e.latlng).setContent(
         `<b>${g[1]}</b> (${g[2]}, ${g[3]})<br>Score ${H.score[i]}<br>` +
         `Remaining CH₄ within ${M.radius_km} km: <b>${fmt(H.residual[i], 2)}</b> Mm³/a (≈ ${fmt(H.mwe[i], 1)} MWe)<br>` +
-        `before plants ${fmt(H.gross[i], 2)}: cattle ${fmt(H.cattle[i], 2)}, pigs ${fmt(H.pigs[i], 2)}, poultry ${fmt(H.poultry[i], 2)}, straw ${fmt(H.straw[i], 2)}<br>` +
+        `before plants ${fmt(H.gross[i], 2)}: cattle ${fmt(H.cattle[i], 2)}, pigs ${fmt(H.pigs[i], 2)}, poultry ${fmt(H.poultry[i], 2)} (manure), bedding straw ${fmt(H.bedding[i], 2)}, field straw ${fmt(H.straw[i], 2)}<br>` +
         `Electricity: ${pw ? pw[2] : "–"}; nearest node ${fmt(H.dnode[i], 1)} km` + (H.grp[i] ? ` (group ${H.grp[i]}, ${H.grpmw[i]} MW free)` : "") + `<br>` +
         `Nearest mapped gas pipeline: ${fmt(H.dgas[i], 1)} km`).openOn(map);
     });
@@ -251,7 +252,7 @@ ul.lim { color: var(--ink-2); max-width: 980px; padding-left: 20px; }
       L.popup().setLatLng(e.latlng).setContent(
         `<b>${n[1]}</b> (${n[2]}, ${n[3]})<br>${fmt(g.area, 0)} km²<br>` +
         (g.own == null ? "no 2020 census data (gmina created in 2025)" :
-        `Own potential <b>${fmt(g.own, 2)}</b> Mm³ CH₄/a, ${fmt(g.dens, 0)} m³/km²<br>cattle ${fmt(c[0], 2)}, pigs ${fmt(c[1], 2)}, poultry ${fmt(c[2], 2)}, straw ${fmt(c[3], 2)}<br>` +
+        `Own potential <b>${fmt(g.own, 2)}</b> Mm³ CH₄/a, ${fmt(g.dens, 0)} m³/km²<br>cattle ${fmt(c[0], 2)}, pigs ${fmt(c[1], 2)}, poultry ${fmt(c[2], 2)} (manure), bedding straw ${fmt(c[3], 2)}, field straw ${fmt(c[4], 2)}<br>` +
         `in the national top 50 in ${fmt(100 * (g.ptop || 0), 0)} % of Monte Carlo draws`)).openOn(map);
     });
     return poly;

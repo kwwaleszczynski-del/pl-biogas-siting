@@ -62,14 +62,15 @@ def run(inp: Inputs, p: dict, sites: pd.DataFrame | None = None, override_share:
     pv = spatial.allocate(g[COMPONENT_COLS], pts)
     pxy = pts[["x", "y"]].to_numpy()
 
-    # existing plants take manure from around them; components keep their mutual proportions
-    manure = pv[["ch4_cattle", "ch4_pigs", "ch4_poultry"]].sum(axis=1).to_numpy()
+    # existing plants take manure, with its bedding straw, from around them; components keep their proportions
+    bedded = [f"ch4_{c}" for c in pot.BEDDED]
+    manure = pv[bedded].sum(axis=1).to_numpy()
     pl = inp.plants.dropna(subset=["x", "y"])
     demand = plant_demand(pl, inp.plant_manure_ch4, override_share, p)
     left, shortfall = spatial.subtract_plants(manure, pxy, pl[["x", "y"]].to_numpy(), demand, radius)
     keep = np.divide(left, manure, out=np.ones_like(left), where=manure > 0)
     res = pv.copy()
-    for c in ("ch4_cattle", "ch4_pigs", "ch4_poultry"):
+    for c in bedded:
         res[c] = pv[c] * keep
     res["ch4_total"] = res[COMPONENT_COLS].sum(axis=1)
     pv["ch4_total"] = pv[COMPONENT_COLS].sum(axis=1)
@@ -82,7 +83,7 @@ def run(inp: Inputs, p: dict, sites: pd.DataFrame | None = None, override_share:
     for c in COMPONENT_COLS + ["ch4_total"]:
         sites[f"gross_{c}"] = M @ pv[c].to_numpy()
     sites["residual_ch4"] = M @ res["ch4_total"].to_numpy()
-    sites["residual_manure_ch4"] = M @ res[["ch4_cattle", "ch4_pigs", "ch4_poultry"]].sum(axis=1).to_numpy()
+    sites["residual_manure_ch4"] = M @ res[bedded].sum(axis=1).to_numpy()
     sites["supported_mwe"] = pot.mwe(sites["residual_ch4"].to_numpy(), p)
     sites["n_points"] = np.asarray(M.sum(axis=1)).ravel()
 
@@ -93,7 +94,7 @@ def run(inp: Inputs, p: dict, sites: pd.DataFrame | None = None, override_share:
     points = pts[["teryt", "x", "y"]].copy()
     points["ch4_total"] = pv["ch4_total"].to_numpy()
     points["residual_ch4"] = res["ch4_total"].to_numpy()
-    points["residual_manure_ch4"] = res[["ch4_cattle", "ch4_pigs", "ch4_poultry"]].sum(axis=1).to_numpy()
+    points["residual_manure_ch4"] = res[bedded].sum(axis=1).to_numpy()
     return {"gminas": g, "points": points, "sites": sites, "plant_demand": demand, "plant_shortfall": shortfall,
             "catch": M}
 
@@ -130,7 +131,9 @@ def grid_constrained(points: pd.DataFrame, stations: pd.DataFrame, p: dict) -> d
 
     Each locality's residual methane goes to the nearest geocoded node within collection radius + connection
     distance (a plant near that node could collect it); per group the electrical equivalent is capped at the
-    group's available capacity. Localities farther from any PGE or Energa node are outside the open data."""
+    group's available capacity. Localities farther than that from every geocoded PGE or Energa station are
+    reported separately: mostly the Enea and Tauron areas, but also places near PGE or Energa stations whose
+    names could not be placed."""
     st = stations.dropna(subset=["x", "y"]).reset_index(drop=True)
     reach = (p["radius_km"] + p["dso_max_km"]) * 1000.0
     j, d = spatial.assign_nearest(points[["x", "y"]].to_numpy(), st[["x", "y"]].to_numpy())
@@ -164,6 +167,6 @@ def gmina_ranking(sites: pd.DataFrame, gminas: pd.DataFrame, names: pd.DataFrame
             "dist_node_km", "dist_firm_node_km", "dist_gas_km", "node_group", "node_group_mw", "dso_covered"]
     r = best[[c for c in cols if c in best]].merge(names[["teryt", "gmina", "powiat", "voivodeship", "kind"]],
                                                    on="teryt", how="left")
-    own = gminas[["ch4_manure", "ch4_straw", "ch4_total"]].rename(columns=lambda c: f"own_{c}")
+    own = gminas[["ch4_manure", "ch4_bedding", "ch4_straw", "ch4_total"]].rename(columns=lambda c: f"own_{c}")
     r = r.join(own, on="teryt")
     return r.sort_values(["score", "residual_ch4"], ascending=False).reset_index(drop=True)

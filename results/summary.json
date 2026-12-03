@@ -1,13 +1,15 @@
 {
  "totals_m3": {
-  "ch4_cattle": 1312983670.4326801,
-  "ch4_pigs": 236319364.2888,
+  "ch4_cattle": 758950098.516,
+  "ch4_pigs": 151486771.98,
   "ch4_poultry": 213212340.1605,
-  "ch4_manure": 1762515374.88198,
+  "ch4_manure": 1123649210.6564999,
+  "ch4_bedding": 638866164.22548,
+  "ch4_manure_bedded": 1762515374.88198,
   "ch4_straw": 473497193.30458283,
-  "ch4_total": 2236012568.1865625
+  "ch4_total": 2236012568.186563
  },
- "residual_m3": 2212852744.6196933,
+ "residual_m3": 2212852744.619693,
  "residual_upper_bound_m3": 1928340994.640419,
  "plant_manure_ch4_m3": 24406516.584500007,
  "plant_manure_use": {
@@ -26,14 +28,32 @@
   "ch4_m3_total": 24406516.584500007
  },
  "plant_shortfall_m3": 1246693.0176303403,
+ "plant_use": {
+  "denominator": "manure potential with its bedding straw (ch4_manure_bedded)",
+  "actual_m3": 24406516.584500007,
+  "actual_share_of_manure_bedded": 0.013847548187279953,
+  "actual_share_of_excreta": 0.02172076156244557,
+  "all_manure_demand_m3": 474618474.55,
+  "all_manure_found_within_radius_m3": 307671573.546144,
+  "all_manure_shortfall_m3": 166946901.00385603,
+  "all_manure_share_of_manure_bedded": 0.174563909019373
+ },
+ "bedding": {
+  "bedding_dm_t": 5915427.446532222,
+  "removable_straw_dm_t": 9811638.99228204,
+  "deficit_dm_t": 1364868.3798566577,
+  "gminas_with_deficit": 466,
+  "field_straw_if_balanced_nationally_m3": 350659039.1174836
+ },
  "grid": {
   "potential_mwe_covered": 815.9151293456175,
   "potential_mwe_outside": 287.1919638472997,
   "connectable_mwe": 472.6352749175301,
-  "available_mw_total": 2905.0
+  "available_mw_total": 2905.0,
+  "reach_km": 25.0
  },
- "gas_share_osm": 0.6134226127162865,
- "gas_share_gminas_with_network": 0.7104610282901652,
+ "gas_share_osm": 0.6134226127162866,
+ "gas_share_gminas_with_network": 0.7104610282901653,
  "radius_sensitivity": {
   "10": {
    "top100_overlap": 0.87,
@@ -54,26 +74,32 @@
   "spearman_median": 0.9943922017698885,
   "spearman_p05": 0.9768852124177821,
   "totals_p05": {
-   "ch4_cattle": 682981871.5545958,
-   "ch4_pigs": 117264794.77064103,
+   "ch4_cattle": 452249096.1005677,
+   "ch4_pigs": 81441975.4216602,
    "ch4_poultry": 103797195.77257968,
-   "ch4_manure": 986287853.7525475,
+   "ch4_manure": 727569118.6365258,
+   "ch4_bedding": 247314085.02825636,
+   "ch4_manure_bedded": 986287853.7525475,
    "ch4_straw": 262146689.74482474,
-   "ch4_total": 1477230618.103801
+   "ch4_total": 1477230618.1038005
   },
   "totals_p50": {
-   "ch4_cattle": 1092038144.5091505,
-   "ch4_pigs": 204979299.5855751,
+   "ch4_cattle": 718126398.7225909,
+   "ch4_pigs": 145717038.0865873,
    "ch4_poultry": 197829203.80328977,
-   "ch4_manure": 1513705997.4952214,
+   "ch4_manure": 1092535789.2091348,
+   "ch4_bedding": 438302483.47607183,
+   "ch4_manure_bedded": 1513705997.4952214,
    "ch4_straw": 603353027.8744752,
-   "ch4_total": 2154567495.7408233
+   "ch4_total": 2154567495.740823
   },
   "totals_p95": {
-   "ch4_cattle": 1718825766.0087032,
-   "ch4_pigs": 335357459.5949338,
+   "ch4_cattle": 1079667832.65537,
+   "ch4_pigs": 236420616.90580398,
    "ch4_poultry": 340870221.55465364,
-   "ch4_manure": 2213477978.803024,
+   "ch4_manure": 1521158692.354453,
+   "ch4_bedding": 787176704.436456,
+   "ch4_manure_bedded": 2213477978.803024,
    "ch4_straw": 1359419748.7745874,
    "ch4_total": 3076191567.289232
   },
@@ -84,17 +110,24 @@
   "n_sites": 14853,
   "plants_outside_land": 0,
   "coef": {
-   "intercept": -4.530752923842731,
-   "gross_ch4_cattle": 0.02673362174428784,
-   "gross_ch4_pigs": 0.3144399889884634,
-   "gross_ch4_poultry": 0.14454763787987743,
-   "gross_ch4_straw": 0.13830780997857212
-  }
+   "intercept": -4.52945462382023,
+   "gross_ch4_cattle": 0.04364895564552119,
+   "gross_ch4_pigs": 0.30023694109913407,
+   "gross_ch4_poultry": 0.14126196347828107,
+   "gross_ch4_straw": 0.15294791776387934
+  },
+  "boot_block_km": 50.0,
+  "boot_blocks": 158
  },
  "register": {
   "as_of": "20.10.2026",
   "producers": 179,
   "installations": 217
+ },
+ "fleet_2025": {
+  "gwh": 1080.969,
+  "mwe_registered_by_2025": 182.908,
+  "full_load_hours": 5909.905526275505
  },
  "register_geocode": {
   "locality": 176,

@@ -38,6 +38,13 @@ def norm(name: str) -> str:
     return " ".join(str(name).lower().replace("-", " ").split())
 
 
+YEARS = [f"mw_{y}" for y in range(2026, 2032)]
+
+
+def _mw(text: str) -> float:
+    return float(text.replace(",", "."))
+
+
 def _cells(row) -> list[str]:
     return [(c or "").replace("\n", " ").strip() for c in row]
 
@@ -71,7 +78,7 @@ def parse_pge(path: Path) -> tuple[pd.DataFrame, dict]:
                     c = _cells(r)
                     if c and c[0].isdigit() and len(c) >= 9:
                         rows.append({"group_id": int(c[0]), "group_name": c[1], "stations": c[2],
-                                     **{f"mw_{y}": float(v.replace(",", ".")) for y, v in zip(range(2026, 2032), c[3:9])}})
+                                     **dict(zip(YEARS, map(_mw, c[3:9]), strict=True))})
     return pd.DataFrame(rows).drop_duplicates("group_id"), meta
 
 
@@ -99,7 +106,7 @@ def parse_energa(path: Path) -> tuple[pd.DataFrame, dict]:
                     elif is_21 and c[0].isdigit() and len(c) >= 3:
                         groups[int(c[0])] = {"group_name": c[1], "stations": c[2], "branch": branch}
                     elif is_23 and c[0].isdigit() and len(c) >= 8:
-                        values[int(c[0])] = {f"mw_{y}": float(v.replace(",", ".")) for y, v in zip(range(2026, 2032), c[2:8])}
+                        values[int(c[0])] = dict(zip(YEARS, map(_mw, c[2:8]), strict=True))
     rows = [{"group_id": k, **g, **values.get(k, {})} for k, g in sorted(groups.items())]
     return pd.DataFrame(rows), meta
 

@@ -14,12 +14,26 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from matplotlib.collections import PolyCollection  # noqa: E402
 
-from biogas_siting import dashboard, kowr, potential as pot, prng, sources, spatial  # noqa: E402
+from biogas_siting import dashboard, kowr, prng, sources, spatial  # noqa: E402
+from biogas_siting import potential as pot  # noqa: E402
+from biogas_siting.study import KOWR_2025_GWH  # noqa: E402
 
 MM3 = 1e6
 INK, INK2, GRID = "#0b0b0b", "#52514e", "#e1e0d9"
 BLUES = ["#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#0d366b"]
-CAT = {"cattle": "#2a78d6", "pigs": "#eb6834", "poultry": "#1baf7a", "straw": "#eda100"}
+# categorical slots in their validated order: cattle, pigs, poultry (excreta), bedding straw, field straw
+CAT = {"cattle": "#2a78d6", "pigs": "#eb6834", "poultry": "#1baf7a", "bedding": "#eda100", "straw": "#e87ba4"}
+LABEL = {"cattle": "cattle manure", "pigs": "pig manure", "poultry": "poultry manure",
+         "bedding": "bedding straw in solid manure", "straw": "straw from the field"}
+MM3_COLS = ("ch4_cattle", "ch4_pigs", "ch4_poultry", "ch4_bedding", "ch4_straw", "ch4_total")
+
+
+def fleet_2025(prep: dict) -> dict:
+    """Full-load hours of the registered fleet in 2025: KOWR production over the capacity entered by 31.12.2025."""
+    reg = prep["register"]
+    year = pd.to_numeric(reg["entry_date"].astype(str).str[-4:], errors="coerce")
+    mw = float(reg.loc[year <= 2025, "mwe"].sum())
+    return {"gwh": KOWR_2025_GWH, "mwe_registered_by_2025": mw, "full_load_hours": KOWR_2025_GWH * 1000.0 / mw}
 
 
 def meta(res: dict, inp, prep: dict, p: dict) -> dict:
@@ -27,15 +41,21 @@ def meta(res: dict, inp, prep: dict, p: dict) -> dict:
     tot = s["totals_m3"]
     reg = prep["register"]
     st = prep["stations"]
+    use = s["plant_use"]
+    fleet = fleet_2025(prep)
     return {
         "radius_km": p["radius_km"], "dso_max_km": p["dso_max_km"], "gas_max_km": p["gas_max_km"], "dso_year": 2026,
         "full_load_hours": p["full_load_hours"],
         "total_mm3": tot["ch4_total"] / MM3, "total_pj": float(pot.pj(tot["ch4_total"], p)),
         "total_mwe": float(pot.mwe(tot["ch4_total"], p)), "manure_mm3": tot["ch4_manure"] / MM3,
-        "plant_manure_mm3": s["plant_manure_ch4_m3"] / MM3,
-        "plant_share_pct": 100 * s["plant_manure_ch4_m3"] / tot["ch4_manure"],
+        "bedding_mm3": tot["ch4_bedding"] / MM3, "field_straw_mm3": tot["ch4_straw"] / MM3,
+        "fleet_hours": fleet["full_load_hours"],
+        "plant_manure_mm3": use["actual_m3"] / MM3,
+        "plant_share_pct": 100 * use["actual_share_of_manure_bedded"],
+        "plant_share_excreta_pct": 100 * use["actual_share_of_excreta"],
         "n_plants": int(len(reg)), "plant_mwe": float(reg["mwe"].sum()),
         "connectable_mwe": s["grid"]["connectable_mwe"], "covered_mwe": s["grid"]["potential_mwe_covered"],
+        "reach_km": s["grid"]["reach_km"],
         "available_mw": float(prep["groups"]["mw_2026"].sum()), "gas_share_pct": 100 * s["gas_share_osm"],
         "pipeline_km": inp.extra["pipeline_km"],
         "mm3_per_mwe": 1000 * p["full_load_hours"] / (p["ch4_lhv_kwh"] * p["eta_el"]) / MM3,
@@ -50,11 +70,12 @@ def write_results(res: dict, inp, prep: dict, names: pd.DataFrame, p: dict, out:
     gm = names.set_index("teryt")[["gmina", "powiat", "voivodeship", "kind"]].join(g, how="right")
     keep = ["gmina", "powiat", "voivodeship", "kind", "dairy_cows", "other_cattle", "sows", "other_pigs", "chickens",
             "other_poultry", "cereals_ha", "cereal_yield_t_ha", "gas_km_per_100km2",
-            "ch4_cattle", "ch4_pigs", "ch4_poultry", "ch4_straw", "ch4_total"]
+            *MM3_COLS, "bedding_dm", "straw_removable_dm", "bedding_deficit_dm"]
     gm = gm[[c for c in keep if c in gm]].copy()
-    for c in ("ch4_cattle", "ch4_pigs", "ch4_poultry", "ch4_straw", "ch4_total"):
+    for c in MM3_COLS:
         gm[c] = (gm[c] / MM3).round(4)
-    gm = gm.rename(columns={c: c + "_mm3" for c in ("ch4_cattle", "ch4_pigs", "ch4_poultry", "ch4_straw", "ch4_total")})
+    gm = gm.rename(columns={c: c + "_mm3" for c in MM3_COLS})
+    gm = gm.rename(columns={c: c.replace("_dm", "_dm_t") for c in ("bedding_dm", "straw_removable_dm", "bedding_deficit_dm")})
     if prep.get("prg") is not None:
         gm = gm.join(prep["prg"].set_index("teryt")["area_km2"])
         gm["ch4_m3_per_km2"] = (gm["ch4_total_mm3"] * MM3 / gm["area_km2"]).round(0)
@@ -65,10 +86,11 @@ def write_results(res: dict, inp, prep: dict, names: pd.DataFrame, p: dict, out:
     lon, lat = prng.to_lonlat(rk["x"].to_numpy(), rk["y"].to_numpy())
     rk.insert(1, "lat", np.round(lat, 4))
     rk.insert(2, "lon", np.round(lon, 4))
-    for c in ("residual_ch4", "own_ch4_manure", "own_ch4_straw", "own_ch4_total"):
+    for c in ("residual_ch4", "own_ch4_manure", "own_ch4_bedding", "own_ch4_straw", "own_ch4_total"):
         rk[c] = rk[c] / MM3
     rk = rk.rename(columns={"residual_ch4": "residual_ch4_mm3", "own_ch4_manure": "own_manure_mm3",
-                            "own_ch4_straw": "own_straw_mm3", "own_ch4_total": "own_total_mm3"})
+                            "own_ch4_bedding": "own_bedding_straw_mm3", "own_ch4_straw": "own_field_straw_mm3",
+                            "own_ch4_total": "own_total_mm3"})
     rk.drop(columns=["x", "y"]).to_csv(out / "ranking_gminas.csv", index=False, float_format="%.4g")
 
     reg = kowr.public(prep["register"])
@@ -82,17 +104,21 @@ def write_results(res: dict, inp, prep: dict, names: pd.DataFrame, p: dict, out:
     st["lat"], st["lon"] = np.where(ok, np.round(lat, 4), np.nan), np.where(ok, np.round(lon, 4), np.nan)
     st[["dso", "group_id", "group_name", "station", "foreign_owned", "matched", "geocode", "teryt", "lat", "lon",
         "available_mw"]].to_csv(out / "dso_stations.csv", index=False)
-    res["grid_groups"].sort_values("potential_mwe", ascending=False).to_csv(out / "dso_groups.csv", index=False, float_format="%.4g")
+    res["grid_groups"].sort_values("potential_mwe", ascending=False).to_csv(out / "dso_groups.csv", index=False,
+                                                                           float_format="%.4g")
 
     res["oat"].to_csv(out / "sensitivity_oat.csv", index=False, float_format="%.4g")
     res["validation"]["auc"].to_csv(out / "validation_auc.csv", index=False, float_format="%.4g")
     res["validation"]["cv"].to_csv(out / "validation_cv.csv", index=False, float_format="%.4g")
 
     s = dict(res["summary"])
-    s["validation"] = {k: v for k, v in res["validation"].items() if k in ("n_positive", "n_sites", "plants_outside_land", "coef")}
+    s["validation"] = {k: v for k, v in res["validation"].items() if k in ("n_positive", "n_sites", "plants_outside_land", "coef",
+                                                                       "boot_block_km", "boot_blocks")}
     s["register"] = prep["register_meta"]
+    s["fleet_2025"] = fleet_2025(prep)
     s["register_geocode"] = prep["register"]["geocode"].value_counts().to_dict()
-    s["stations_geocode"] = prep["stations"].groupby("dso")["geocode"].value_counts().unstack().fillna(0).astype(int).to_dict("index")
+    geo = prep["stations"].groupby("dso")["geocode"].value_counts().unstack().fillna(0).astype(int)
+    s["stations_geocode"] = geo.to_dict("index")
     s["dso_groups"] = {d: {"groups": int(len(x)), "free_mw_2026": float(x["mw_2026"].sum()), "as_of": str(x["as_of"].iloc[0])}
                        for d, x in prep["groups"].groupby("dso")}
     s["osm_timestamp"] = prep["osm_timestamp"]
@@ -132,8 +158,9 @@ def fig_map(res: dict, inp, prep: dict, path: Path, field: str = "residual_ch4",
     ax.set_aspect("equal")
     ax.axis("off")
     handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in BLUES]
-    labels = [f"< {br[0]:.1f}"] + [f"{a:.1f} – {b:.1f}" for a, b in zip(br[:-1], br[1:])] + [f"≥ {br[-1]:.1f}"]
-    leg = ax.legend(handles, labels, title="Mm³ CH₄/a within radius", loc="lower left", fontsize=7.5, title_fontsize=8, frameon=False)
+    labels = [f"< {br[0]:.1f}"] + [f"{a:.1f} – {b:.1f}" for a, b in zip(br[:-1], br[1:], strict=True)] + [f"≥ {br[-1]:.1f}"]
+    leg = ax.legend(handles, labels, title="Mm³ CH₄/a within radius", loc="lower left", fontsize=7.5, title_fontsize=8,
+                    frameon=False)
     ax.add_artist(leg)
     ax.legend(loc="upper left", fontsize=7.5, frameon=False, bbox_to_anchor=(0, 1.02))
     ax.set_title(title, fontsize=10.5, color=INK, loc="left")
@@ -162,17 +189,18 @@ def fig_tornado(oat: pd.DataFrame, path: Path, top: int = 12) -> None:
 
 def fig_components(res: dict, names: pd.DataFrame, p: dict, path: Path) -> None:
     g = res["base"]["gminas"].join(names.set_index("teryt")["voivodeship"])
-    v = g.groupby("voivodeship")[["ch4_cattle", "ch4_pigs", "ch4_poultry", "ch4_straw"]].sum() / MM3
+    v = g.groupby("voivodeship")[[f"ch4_{c}" for c in CAT]].sum() / MM3
     v = v.loc[v.sum(axis=1).sort_values().index]
-    fig, ax = plt.subplots(figsize=(7.2, 5.0), dpi=150)
+    fig, ax = plt.subplots(figsize=(7.2, 5.4), dpi=150)
     left = np.zeros(len(v))
-    for c in ("cattle", "pigs", "poultry", "straw"):
-        ax.barh(v.index, v[f"ch4_{c}"], left=left, color=CAT[c], height=0.65, label=c, edgecolor="white", linewidth=1)
+    for c in CAT:
+        ax.barh(v.index, v[f"ch4_{c}"], left=left, color=CAT[c], height=0.65, label=LABEL[c], edgecolor="white",
+                linewidth=1)
         left += v[f"ch4_{c}"].to_numpy()
     ax.set_xlabel("methane potential, million m³ per year", fontsize=9, color=INK2)
     ax.tick_params(axis="y", labelsize=8.5)
     _style(ax)
-    ax.legend(fontsize=8, frameon=False, ncol=4, loc="lower right")
+    ax.legend(fontsize=8, frameon=False, ncol=2, loc="lower right")
     fig.tight_layout()
     fig.savefig(path, bbox_inches="tight")
     plt.close(fig)

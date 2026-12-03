@@ -22,34 +22,43 @@ model sees potential, and does that survive a spatial cross-validation?
 
 ## Key results
 
-**1. The farm-residue potential is about 2.2 billion m3 of methane a year - 80 PJ, or 1.1 GW of gas engines.**
-Manure gives 1,763 million m3 (cattle 1,313, pigs 236, poultry 213) and cereal straw 474 million m3 a year,
-at the base coefficients (8,000 full-load hours, 40 % electrical efficiency: one MWe needs about 2.0 million m3).
-Drawing all coefficients at once within their ranges, the national total lies between 1,480 and 3,080 million m3
-in 90 % of the draws; the single largest lever is the share of housed manure that can be mobilised (±26 %).
-Wielkopolskie, Mazowieckie and Podlaskie hold 43 % of the potential.
+**1. The farm-residue potential is about 2.2 billion m3 of methane a year - 80 PJ, or 1.1 GW of gas engines at
+8,000 full-load hours - and half of it is straw.** Manure itself gives 1,124 million m3 a year (cattle 759, pigs
+151, poultry 213). Cereal straw gives 1,112 million m3: 639 million m3 as the bedding that reaches the digester
+inside solid cattle and pig manure, and 473 million m3 collected from the fields. Manure as it leaves the farm,
+with its bedding, is 1,763 million m3. All MWe figures in this README assume 8,000 full-load hours and 40 %
+electrical efficiency (one MWe needs about 2.0 million m3 a year); the registered fleet ran about 5,900 hours in
+2025, and at that utilisation the same methane would support 35 % more capacity, about 1.5 GW. Drawing all
+coefficients at once within their ranges, the national total lies between 1,480 and 3,080 million m3 in 90 % of
+the draws; the single largest lever is the share of housed manure that can be mobilised (±26 %). Wielkopolskie,
+Mazowieckie and Podlaskie hold 43 % of the potential.
 
 ![remaining potential](docs/img/map_residual.png)
 
 ![components by voivodeship](docs/img/components.png)
 
-**2. The existing plants use about 1.4 % of the manure potential.** In 2025 the registered plants digested
+**2. The existing plants digest about 1.4 % of the manure potential.** In 2025 the registered plants digested
 1.28 million t of slurry, 0.14 million t of solid manure and 0.06 million t of poultry manure (KOWR), about
 24 million m3 of methane, roughly 9 % of the methane they produced; the rest came mostly from distillery
-residues, fruit and vegetable residues and food-industry waste. Even if every registered installation ran
-entirely on manure from within 15 km, it would take 14 % of the potential. Relative to the substrate, plants
+residues, fruit and vegetable residues and food-industry waste. The share is taken of manure as delivered, with
+its bedding (1,763 million m3), because the solid manure the plants report contains that straw; against the
+excreta alone (1,124 million m3) it is 2.2 %. Even if every registered installation ran entirely on manure, it
+would need 475 million m3 of methane a year; within 15 km of the plants there is 308 million m3 (17.5 % of the
+manure potential with its bedding), so 167 million m3 would have to come from farther away. Relative to the substrate, plants
 are scarce in Podlaskie (11 % of the potential, 6 % of the installations) and Kujawsko-Pomorskie (8 %, 2 %) and
 frequent in Warmińsko-Mazurskie and Zachodniopomorskie (7 % and 4 % of the potential, 11 % and 9 % of the
 installations).
 
 **3. Electricity: about 58 % of the potential within reach of the published nodes fits into their free
-capacity.** In the PGE and Energa areas, 816 MWe of remaining potential lies within 25 km of a geocoded node;
+capacity.** 816 MWe of remaining potential lies within 25 km of a geocoded PGE or Energa station;
 capped by the free capacity of each node group in 2026, 473 MWe can connect (454-503 MWe for a connection
 distance of 5-20 km), and that capacity is also wanted by PV, wind and storage. The constraint bites where the
 manure is: 31 node groups with no free capacity have 250 MWe of potential in reach (Ostrołęka 26 MWe, Biała
 Podlaska 21 MWe), and the Pisz group has 39 MWe of potential against 5 MW free. The connection with a
 curtailment schedule introduced in 2026 is meant for exactly this case (to be verified). Another 287 MWe lies
-outside the open DSO data (Enea and Tauron areas).
+more than 25 km from every geocoded PGE or Energa station. That is a distance criterion: it is mostly the Enea and
+Tauron areas, which publish no reusable data, but it also holds places near PGE or Energa stations whose names
+could not be placed.
 
 ![potential against free capacity](docs/img/grid_groups.png)
 
@@ -67,20 +76,23 @@ top 50 in at least 90 % of the draws) or with the collection radius (87 % of the
 
 **6. The existing plants do sit closer to manure than chance, but the score explains little of where they
 are.** The gross potential around a hexagon orders the 178 hexagons with a plant above the rest with an AUC of
-0.61 (90 % interval 0.58-0.65); pigs alone reach 0.64, straw 0.54, and the null model "number of rural
-localities nearby" 0.46. The top 10 % of hexagons hold 19 % of the plant hexagons. A logistic model on the four
-components scores 0.63 with random folds and 0.62 with 100 km spatial blocks or leaving a voivodeship out, so
+0.61 (90 % interval 0.57-0.66, from a bootstrap of 50 km blocks, since neighbouring hexagons share most of their
+catchment); pigs alone reach 0.64, field straw 0.54, and the null model "number of rural localities nearby" 0.46.
+The top 10 % of hexagons hold 19 % of the plant hexagons. A logistic model on cattle, pig and poultry manure and
+field straw scores 0.63 with random folds and 0.62 with 100 km spatial blocks or leaving a voivodeship out, so
 the signal is not just neighbourhood. What this does and does not prove is discussed under
 [Limitations](#limitations).
 
-| Score (all installations) | AUC | 90 % interval | plant hexagons in the top 10 % |
+| Score (all installations) | AUC | 90 % interval (50 km blocks) | plant hexagons in the top 10 % |
 |---|---|---|---|
-| Manure + straw | 0.61 | 0.58-0.65 | 19 % |
-| Pigs | 0.64 | 0.60-0.67 | 20 % |
-| Poultry | 0.59 | 0.56-0.63 | 20 % |
-| Cattle | 0.57 | 0.53-0.60 | 17 % |
-| Straw | 0.54 | 0.50-0.57 | 12 % |
-| Rural localities within 15 km (null) | 0.46 | 0.43-0.50 | 3 % |
+| Manure + straw | 0.61 | 0.57-0.66 | 19 % |
+| Manure (excreta, without bedding) | 0.60 | 0.56-0.64 | 19 % |
+| Pigs | 0.64 | 0.59-0.67 | 20 % |
+| Poultry | 0.59 | 0.55-0.64 | 20 % |
+| Cattle | 0.57 | 0.52-0.61 | 17 % |
+| Straw, bedding + field | 0.61 | 0.57-0.65 | 17 % |
+| Field straw only | 0.54 | 0.49-0.58 | 12 % |
+| Rural localities within 15 km (null) | 0.46 | 0.42-0.50 | 3 % |
 
 | Logistic model, cross-validated AUC | random 5-fold | 100 km blocks | leave one voivodeship out |
 |---|---|---|---|
@@ -133,20 +145,21 @@ VS_a = N_a \cdot vs_a \cdot 365 \cdot h_a \quad [\mathrm{t\,VS/a}]
 
 with $`vs_a`$ the daily excretion and $`h_a`$ the share excreted in housing (not on pasture). Cattle and pig
 manure handled as solid manure carries its bedding straw, as in Einarsson & Persson (2017): a share $`s_a`$ of
-the housed manure is solid and brings $`b \cdot VS_a`$ of straw VS with it. Methane per component (cattle,
-pigs, poultry):
+the housed manure is solid and brings $`b \cdot VS_a`$ of straw VS with it. That straw reaches the digester with
+the manure but is straw, not excreta, so it is a component of its own:
 
 ```math
-CH_4^{\mathrm{manure}} = \sum_a VS_a\,(1 + s_a b) \cdot m \cdot Y_a \quad [\mathrm{m^3/a}]
+CH_4^{\mathrm{manure}} = \sum_a VS_a \cdot m \cdot Y_a, \qquad
+CH_4^{\mathrm{bedding}} = \sum_a s_a\,b\,VS_a \cdot m \cdot Y_a \quad [\mathrm{m^3/a}]
 ```
 
 with $`m`$ the share of housed manure that can be mobilised to a digester and $`Y_a`$ the practical methane
-yield. The census gives cattle (of which cows), pigs (of which sows), poultry (of which chickens) per gmina, so
+yield of that manure (the bedding is digested with it). The census gives cattle (of which cows), pigs (of which sows), poultry (of which chickens) per gmina, so
 the categories are cows, other cattle, sows, other pigs, chickens and other poultry.
 
 Straw: cereal area $`A`$ times the voivodeship yield $`y`$ times the residue-to-crop ratio $`r`$ times the
-sustainable removal limit $`R`$ gives the removable straw; the bedding demand of the gmina's own herds is taken
-off, and a mobilisation share $`m_s`$ of the rest goes to digesters:
+sustainable removal limit $`R`$ gives the removable straw; the bedding demand $`B`$ of the gmina's own herds is
+taken off within the gmina, and a mobilisation share $`m_s`$ of the rest goes to digesters as field straw:
 
 ```math
 CH_4^{\mathrm{straw}} = \max\!\left(0,\ A\,y\,r\,R\,DM - B\right) m_s \cdot \frac{VS}{DM} \cdot Y_{\mathrm{straw}}
@@ -172,8 +185,10 @@ The plants reported 1.28 million t of slurry, 0.14 million t of solid manure and
 manure to KOWR in 2025, out of 7.7 million t of substrates. With the dry matter, VS and yields of Einarsson &
 Persson (2017) that is the manure methane the plants already use. It is split among the 217 installations in
 proportion to their registered biogas capacity, and each plant takes its share from the localities within the
-collection radius, pro rata to what is left there (largest plants first). As an upper bound, every plant is
-also assumed to run entirely on local manure.
+collection radius, pro rata to what is left there (largest plants first). Plants take manure with its bedding,
+so the shares are expressed against that (excreta alone as a second view). As an upper bound, every plant is
+also assumed to run entirely on manure: 55 % of its registered annual biogas capacity as methane, taken within
+the radius as far as it goes, the rest reported as a shortfall.
 
 ### Grid access
 
@@ -183,7 +198,9 @@ without a locality name are dropped). A site has *firm* access if a station whos
 lies within 10 km, *flexible* access if a station lies within 10 km but its group has less: since 30.04.2026 a
 biogas plant may connect where firm capacity is lacking if it accepts a March-September schedule that
 guarantees at least 14 hours a day at full power (art. 7(3ba)-(3bb) Energy Law, as described by Energa-Operator
-on 14.10.2026; to be verified). Sites farther than 15 km from any PGE or Energa node have no open data.
+on 14.10.2026; to be verified). Sites farther than 15 km from every geocoded PGE or Energa station are marked
+"no open data": a distance criterion that covers mostly the Enea, Tauron and Stoen areas, but also places near
+PGE or Energa stations whose names could not be placed.
 
 The national answer caps the potential by the published capacity: each locality's remaining methane is
 assigned to the nearest node within 25 km (collection radius plus connection distance) and, per group, the
@@ -210,8 +227,10 @@ and `results/ranking_gminas.csv` also carry the remaining methane, so they can b
 Every land hexagon is a candidate site; the 178 hexagons holding at least one of the 217 registered
 installations are the positives. The score tested is the *gross* catchment potential, before the plants take their share (otherwise
 the test would be circular). The area under the ROC curve (AUC) says how well it orders plant hexagons above
-the rest, with a bootstrap interval. A null model - the number of rural localities within the radius - checks
-whether livestock adds anything to "it is rural". A logistic model on the four components is cross-validated
+the rest, with a 90 % interval from a block bootstrap: hexagons 5 km apart share most of a 15 km catchment, so
+whole 50 km blocks (158 of them) are resampled rather than single hexagons. A null model - the number of rural localities within the radius - checks
+whether livestock adds anything to "it is rural". A logistic model on cattle, pig and poultry manure and field
+straw (the bedding is a fixed share of cattle and pig manure and adds nothing) is cross-validated
 with random folds, with 100 km spatial blocks and leaving one voivodeship out: if random folds score much
 higher, the model learns neighbourhoods, not substrates.
 
@@ -259,7 +278,7 @@ the connection distance (5, 20 km) and the plants' manure share (KOWR-based vs. 
 | VS per DM of poultry manure (`poultry_manure_vs_dm`) | 0.7 |  | fraction | Einarsson & Persson 2017 Table 3 |
 | Lower heating value of methane (35.9 MJ/Nm3) (`ch4_lhv_kwh`) | 9.97 |  | kWh/m3 | Physical constant |
 | Electrical efficiency of the gas engine (`eta_el`) | 0.4 | 0.36 – 0.42 | fraction | Derived from KOWR 2025: 1,081 GWh from 482.5 million m3 of biogas = 0.41 at 55 % methane |
-| Full-load hours of a new plant (`full_load_hours`) | 8000 | 7000 – 8500 | h/a | Assumption (design value); the 2025 fleet average was about 5,800 h (KOWR production / registered capacity) |
+| Full-load hours of a new plant (`full_load_hours`) | 8000 | 7000 – 8500 | h/a | Assumption (design value); the 2025 fleet ran about 5,900 h (KOWR 2025 production over the capacity entered in the register by 31.12.2025), at which the same methane supports 35 % more MWe |
 | Substrate collection radius around a site (`radius_km`) | 15 | 10 – 20 | km | Einarsson & Persson 2017 Table 4 (15 km base) |
 | Distance to a DSO node within which a medium-voltage connection is counted as workable (`dso_max_km`) | 10 | 5 – 20 | km | Assumption |
 | Available capacity of the node group that counts as a firm connection (`dso_min_mw`) | 1 |  | MW | Assumption (one reference plant) |
@@ -283,6 +302,11 @@ działalności wytwórców biogazu rolniczego* (production and substrates 2011-2
   farm size, storage, distance and willingness; it scales every gmina alike, so it moves the totals and not the
   ranking. Small herds are more common in the east and south, so the real potential there is likely lower than
   a uniform factor implies.
+- **Bedding is balanced within the gmina.** Each gmina's herds take their bedding from the gmina's own removable
+  straw. In 466 gminas the herds need more than that, 1.36 million t of dry matter in total, which in reality comes
+  from neighbouring gminas. Nationally it fits (5.92 million t of bedding against 9.81 million t of removable
+  straw), but the neighbours' field straw is not reduced: with a national balance, field straw would be 351
+  instead of 473 million m3 and the total 2,113 instead of 2,236 million m3.
 - **Only manure and straw.** Food-industry residues, which feed most existing plants, energy crops (maize
   silage) and catch crops are not counted. This is the potential of farm residues, not of all substrates.
 - **Gminas changed since 2020.** Grabówka and Szczawa, created on 1.01.2025, have no census of their own; their
@@ -293,14 +317,16 @@ działalności wytwórców biogazu rolniczego* (production and substrates 2011-2
 - **DSO data: two operators, group level, names not coordinates.** Capacity is published per group of 110 kV
   nodes and shared by all generation; stations are placed at the locality they are named after (about 10 %
   could not be placed). Medium-voltage feeders, where a 0.5-2 MW plant connects, are not published openly at
-  all. The Enea, Tauron and Stoen areas have no open data in this analysis.
+  all. The Enea, Tauron and Stoen areas have no open data in this analysis; "no open data" on the map and in the
+  numbers is a distance to the geocoded PGE and Energa stations, not a drawn operator boundary.
 - **Gas: OpenStreetMap is incomplete.** About 6,000 km of pipelines are mapped, while the transmission network
   alone is about 12,100 km (GAZ-SYSTEM, presentation of 2024) and the distribution networks are many times longer.
   The GUS network density per gmina says whether a network exists, not whether it can take biomethane in summer.
 - **Validation.** Plants near high potential do not prove that the score finds profitable sites: plants are
   also built where food-industry residues, heat customers, land and a connection happened to be available, and
-  hexagons of a dense livestock region share neighbourhoods. The spatial cross-validation guards against the
-  second; the first is why the test is described as a plausibility check, not as proof.
+  hexagons of a dense livestock region share neighbourhoods. The spatial cross-validation and the block
+  bootstrap guard against the second; the first is why the test is described as a plausibility check, not as
+  proof.
 
 ## Legal context (summaries for orientation, to be verified; not legal advice)
 
@@ -340,7 +366,8 @@ The BDL API allows 1000 requests per 12 hours without a key; a free key can be s
   `dso.py` (DSO publications, station geocoding), `osm.py` (pipelines), `potential.py` (methane per gmina),
   `spatial.py` (hexagons, catchments, plant subtraction), `siting.py` (access, score, ranking), `validate.py`,
   `sensitivity.py`, `study.py`, `report.py`, `dashboard.py`, `data/assumptions.csv`.
-- `results/`: `gminas.csv` (potential per gmina by component, area and potential per km2, Monte Carlo rank band), `ranking_gminas.csv`
+- `results/`: `gminas.csv` (potential per gmina: manure by species, bedding straw, field straw; bedding balance;
+  area and potential per km2; Monte Carlo rank band), `ranking_gminas.csv`
   (best site per gmina), `kowr_installations.csv`, `dso_stations.csv`, `dso_groups.csv`,
   `validation_auc.csv`, `validation_cv.csv`, `sensitivity_oat.csv`, `summary.json`.
 - `docs/`: the dashboard (`index.html`, `data.js`, `gminas.js`) and the figures of this README.

@@ -16,7 +16,8 @@ from scipy.stats import spearmanr
 from biogas_siting import potential as pot
 
 SITING_KEYS = {"radius_km", "dso_max_km", "dso_min_mw", "gas_max_km"}
-TOTALS = ["ch4_cattle", "ch4_pigs", "ch4_poultry", "ch4_manure", "ch4_straw", "ch4_total"]
+TOTALS = ["ch4_cattle", "ch4_pigs", "ch4_poultry", "ch4_manure", "ch4_bedding", "ch4_manure_bedded", "ch4_straw",
+          "ch4_total"]
 
 
 def one_at_a_time(gminas: pd.DataFrame, base: dict) -> pd.DataFrame:

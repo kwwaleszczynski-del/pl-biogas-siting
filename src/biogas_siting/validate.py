@@ -24,16 +24,29 @@ def auc(y: np.ndarray, s: np.ndarray) -> float:
     return float((r[y].sum() - n1 * (n1 + 1) / 2.0) / (n1 * n0))
 
 
-def auc_ci(y: np.ndarray, s: np.ndarray, n_boot: int = 500, seed: int = 0) -> tuple[float, float, float]:
-    """AUC with a bootstrap 90 % interval (positives and negatives resampled separately)."""
+def auc_ci(y: np.ndarray, s: np.ndarray, n_boot: int = 500, seed: int = 0,
+           groups: np.ndarray | None = None) -> tuple[float, float, float]:
+    """AUC with a bootstrap 90 % interval.
+
+    Without ``groups``, positives and negatives are resampled separately, as if every site were independent.
+    With ``groups`` (spatial blocks), whole blocks are resampled with replacement: neighbouring sites share most
+    of their catchment, so they are not independent and the per-site interval would be too narrow."""
     rng = np.random.default_rng(seed)
     y = np.asarray(y, bool)
-    pos, neg = np.flatnonzero(y), np.flatnonzero(~y)
+    s = np.asarray(s, float)
     vals = []
-    for _ in range(n_boot):
-        i = np.concatenate([rng.choice(pos, len(pos)), rng.choice(neg, len(neg))])
-        vals.append(auc(y[i], s[i]))
-    lo, hi = np.percentile(vals, [5, 95])
+    if groups is None:
+        pos, neg = np.flatnonzero(y), np.flatnonzero(~y)
+        for _ in range(n_boot):
+            i = np.concatenate([rng.choice(pos, len(pos)), rng.choice(neg, len(neg))])
+            vals.append(auc(y[i], s[i]))
+    else:
+        _, g = np.unique(np.asarray(groups), return_inverse=True)
+        members = np.split(np.argsort(g, kind="stable"), np.cumsum(np.bincount(g))[:-1])
+        for _ in range(n_boot):
+            i = np.concatenate([members[k] for k in rng.integers(0, len(members), len(members))])
+            vals.append(auc(y[i], s[i]))
+    lo, hi = np.nanpercentile(vals, [5, 95])
     return auc(y, s), float(lo), float(hi)
 
 
@@ -72,7 +85,7 @@ def folds_from_groups(groups: np.ndarray, k: int, seed: int = 0) -> np.ndarray:
     rng = np.random.default_rng(seed)
     uniq = np.unique(groups)
     perm = rng.permutation(len(uniq))
-    fold_of = {g: i % k for g, i in zip(uniq, perm)}
+    fold_of = {g: i % k for g, i in zip(uniq, perm, strict=True)}
     return np.array([fold_of[g] for g in groups])
 
 

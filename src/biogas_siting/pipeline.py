@@ -11,8 +11,7 @@ import numpy as np
 import pandas as pd
 import requests
 
-from biogas_siting import census, dso, kowr, osm, prg, prng, sensitivity, siting, sources, validate
-from biogas_siting import potential as pot
+from biogas_siting import census, dso, kowr, osm, prg, prng, siting, sources
 from biogas_siting.bdl import Client
 
 log = logging.getLogger(__name__)

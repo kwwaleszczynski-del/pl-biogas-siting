@@ -8,8 +8,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from biogas_siting import prng, spatial
 from biogas_siting import potential as pot
+from biogas_siting import prng, spatial
 
 MM3 = 1e6
 
@@ -29,7 +29,8 @@ def hex_payload(sites: pd.DataFrame, spacing: float, gmina_index: dict) -> dict:
         "residual": _r(sites["residual_ch4"] / MM3, 2),
         "gross": _r(sites["gross_ch4_total"] / MM3, 2),
         "cattle": _r(sites["gross_ch4_cattle"] / MM3, 2), "pigs": _r(sites["gross_ch4_pigs"] / MM3, 2),
-        "poultry": _r(sites["gross_ch4_poultry"] / MM3, 2), "straw": _r(sites["gross_ch4_straw"] / MM3, 2),
+        "poultry": _r(sites["gross_ch4_poultry"] / MM3, 2), "bedding": _r(sites["gross_ch4_bedding"] / MM3, 2),
+        "straw": _r(sites["gross_ch4_straw"] / MM3, 2),
         "mwe": _r(sites["supported_mwe"], 1),
         "power": [None if not np.isfinite(v) else float(v) for v in sites["power_access"]],
         "gas": _r(sites["gas_access"], 0),
@@ -47,7 +48,7 @@ def write(out: Path, res: dict, inp, prep: dict, names: pd.DataFrame, p: dict, m
     plon, plat = prng.to_lonlat(plants["x"].to_numpy(), plants["y"].to_numpy())
     st = inp.stations
     slon, slat = prng.to_lonlat(st["x"].to_numpy(), st["y"].to_numpy())
-    pipes = [[round(v, 4) for pair in zip(ln["lat"], ln["lon"]) for v in pair] for ln in prep["pipelines"]]
+    pipes = [[round(v, 4) for pair in zip(ln["lat"], ln["lon"], strict=True) for v in pair] for ln in prep["pipelines"]]
     r = res["ranking"]
     # the 300 best gminas by score and the 300 with the most remaining methane, whatever their grid data
     rk = r[r.index.isin(r.head(300).index) | r.index.isin(r.nlargest(300, "residual_ch4").index)]
@@ -60,18 +61,20 @@ def write(out: Path, res: dict, inp, prep: dict, names: pd.DataFrame, p: dict, m
                     "biogas": None if pd.isna(r.biogas_m3) else round(float(r.biogas_m3) / MM3, 2),
                     "biomethane": bool(r.biomethane), "year": str(r.entry_date)[-4:], "loc": r.locality or "",
                     "g": gidx.get(r.teryt, -1), "geo": r.geocode}
-                   for r, a, o in zip(plants.itertuples(), plat, plon)],
+                   for r, a, o in zip(plants.itertuples(), plat, plon, strict=True)],
         "nodes": [{"lat": round(float(a), 4), "lon": round(float(o), 4), "dso": r.dso, "grp": r.group_name,
                    "mw": None if pd.isna(r.available_mw) else float(r.available_mw), "st": r.station}
-                  for r, a, o in zip(st.itertuples(), slat, slon)],
+                  for r, a, o in zip(st.itertuples(), slat, slon, strict=True)],
         "pipes": pipes,
         "ranking": [{"rank": int(r.Index) + 1, "g": gidx.get(r.teryt, -1), "lat": round(float(la), 4), "lon": round(float(lo), 4),
-                     "score": round(float(r.score), 1), "residual": round(r.residual_ch4 / MM3, 2), "mwe": round(r.supported_mwe, 1),
+                     "score": round(float(r.score), 1), "residual": round(r.residual_ch4 / MM3, 2),
+                     "mwe": round(r.supported_mwe, 1),
                      "power": None if pd.isna(r.power_access) else float(r.power_access), "gas": int(r.gas_access),
                      "dnode": round(r.dist_node_km, 1), "grpmw": None if pd.isna(r.node_group_mw) else int(r.node_group_mw),
                      "dgas": round(r.dist_gas_km, 1), "own": round(r.own_ch4_total / MM3, 2),
                      "ptop": None if pd.isna(r.p_top) else round(float(r.p_top), 2)}
-                    for r, lo, la in zip(rk.itertuples(), *prng.to_lonlat(rk["x"].to_numpy(), rk["y"].to_numpy()))],
+                    for r, lo, la in zip(rk.itertuples(), *prng.to_lonlat(rk["x"].to_numpy(), rk["y"].to_numpy()),
+                                         strict=True)],
     }
     out.mkdir(parents=True, exist_ok=True)
     if prep.get("prg") is not None:
@@ -95,7 +98,7 @@ def write_gminas(out: Path, prg_gminas: pd.DataFrame, res: dict, gidx: dict) -> 
             "g": gidx.get(r.teryt, -1), "area": round(r.area_km2, 1),
             "own": None if tot is None else round(tot / MM3, 3),
             "dens": None if tot is None else int(round(tot / r.area_km2)),
-            "c": None if not has else [round(float(g.loc[r.teryt, f"ch4_{k}"]) / MM3, 3) for k in ("cattle", "pigs", "poultry", "straw")],
+            "c": None if not has else [round(float(g.loc[r.teryt, f"ch4_{k}"]) / MM3, 3) for k in pot.COMPONENTS],
             "ptop": None if r.teryt not in mc.index else round(float(mc.loc[r.teryt, "p_top"]), 2),
             "geo": prg.encode(r.geometry),
         })

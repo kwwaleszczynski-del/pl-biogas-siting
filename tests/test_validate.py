@@ -45,3 +45,16 @@ def test_top_share():
     y = np.array([1, 0, 0, 0, 1, 0, 0, 0, 0, 0], bool)
     s = np.arange(10.0)[::-1]                     # first item scores highest
     assert validate.top_share(y, s, 0.1) == 0.5
+
+
+def test_block_bootstrap_is_wider_for_clustered_sites():
+    # 40 blocks of 50 sites; whether a block holds plants and has a high score is decided per block
+    rng = np.random.default_rng(5)
+    blocks = np.repeat(np.arange(40), 50)
+    level = rng.normal(size=40)[blocks]
+    s = level + 0.1 * rng.normal(size=2000)
+    y = rng.random(2000) < 1 / (1 + np.exp(-(-3 + 1.5 * level)))
+    a, lo, hi = validate.auc_ci(y, s, n_boot=300)
+    a2, lo2, hi2 = validate.auc_ci(y, s, n_boot=300, groups=blocks)
+    assert a == a2
+    assert (hi2 - lo2) > 1.5 * (hi - lo)

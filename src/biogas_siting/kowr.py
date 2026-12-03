@@ -134,7 +134,7 @@ def geocode_sites(reg: pd.DataFrame, loc: pd.DataFrame) -> pd.DataFrame:
         parts = split_site(row["site"])
         v = parts["voivodeship"]
 
-        def find(name: str) -> pd.DataFrame:
+        def find(name: str, v: str = v) -> pd.DataFrame:
             g = by_name.get(name.lower())
             if g is None:
                 return loc.iloc[0:0]
@@ -208,7 +208,8 @@ def manure_use(subs: pd.DataFrame, year: int, p: dict) -> dict:
     ch4 = {
         "slurry": t.get("slurry", 0.0) * p["slurry_dm"] * p["slurry_vs_dm"] * p["ch4_yield_cattle"],
         "solid_manure": t.get("solid_manure", 0.0) * p["solid_manure_dm"] * p["solid_manure_vs_dm"] * p["ch4_yield_cattle"],
-        "poultry_manure": t.get("poultry_manure", 0.0) * p["poultry_manure_dm"] * p["poultry_manure_vs_dm"] * p["ch4_yield_poultry"],
+        "poultry_manure": (t.get("poultry_manure", 0.0) * p["poultry_manure_dm"] * p["poultry_manure_vs_dm"]
+                           * p["ch4_yield_poultry"]),
     }
     return {"year": year, "tonnes": {k: float(t.get(k, 0.0)) for k in MANURE_SUBSTRATES.values()},
             "total_tonnes": float(s["tonnes"].sum()),
